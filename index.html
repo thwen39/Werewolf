@@ -66,16 +66,14 @@
         padding-bottom: 48px;
       }
 
-      /* ===== 共用元件與防誤觸尺寸 (>=44px) ===== */
       button,
       select,
       input,
       textarea {
         font-family: inherit;
-        font-size: 16px; /* 防止 iOS 自動放大畫面 */
+        font-size: 16px;
         color: var(--text);
       }
-
       button {
         min-height: 44px;
         padding: 8px 14px;
@@ -150,6 +148,7 @@
 
       input[type="text"],
       input[type="number"],
+      input[type="url"],
       select,
       textarea {
         width: 100%;
@@ -270,7 +269,67 @@
         border-color: rgba(148, 163, 184, 0.25);
       }
 
-      /* ===== 入口大廳 ===== */
+      .qr-invite-layout {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .qr-box {
+        background: #ffffff;
+        padding: 10px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        border: 2px solid rgba(245, 196, 81, 0.55);
+        cursor: pointer;
+        transition: transform 0.12s ease;
+      }
+      .qr-box:hover {
+        transform: scale(1.02);
+      }
+      .qr-box canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      .qr-info {
+        flex: 1;
+        min-width: 220px;
+      }
+      .qr-code-huge {
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: 6px;
+        color: var(--gold);
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+      .qr-url-box {
+        display: block;
+        margin: 8px 0 12px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #0a1020;
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12.5px;
+        word-break: break-all;
+      }
+      .qr-modal-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        margin: 8px 0 14px;
+      }
+
       .hero {
         text-align: center;
         padding: 22px 10px 14px;
@@ -303,7 +362,6 @@
         font-size: 14px;
       }
 
-      /* ===== 頂部房間狀態列 ===== */
       .topbar {
         position: sticky;
         top: 0;
@@ -340,7 +398,6 @@
         border-color: var(--red);
         animation: pulse 0.9s infinite;
       }
-
       @keyframes pulse {
         0%,
         100% {
@@ -351,7 +408,6 @@
         }
       }
 
-      /* ===== 分頁頁籤 ===== */
       .tabs {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -389,7 +445,6 @@
         justify-content: center;
       }
 
-      /* ===== 主持人台詞卡 ===== */
       .script-box {
         background: linear-gradient(
           135deg,
@@ -412,16 +467,23 @@
         font-size: 13.5px;
         color: #dbeafe;
       }
+      .gold-box {
+        background: rgba(245, 196, 81, 0.12);
+        border: 1px solid rgba(245, 196, 81, 0.45);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+        color: #fde68a;
+      }
       .warn-box {
         background: rgba(248, 113, 113, 0.12);
         border: 1px solid rgba(248, 113, 113, 0.38);
         border-radius: 10px;
         padding: 10px 12px;
-        font-size: 14px;
+        font-size: 13.5px;
         color: #fecaca;
       }
 
-      /* ===== 玩家卡片（主持人視角） ===== */
       .p-card {
         background: var(--card-2);
         border: 1px solid var(--border);
@@ -462,7 +524,6 @@
         border: 1px solid rgba(245, 196, 81, 0.35);
       }
 
-      /* ===== 角色微調列 ===== */
       .role-cfg-item {
         display: flex;
         align-items: center;
@@ -491,7 +552,6 @@
         font-size: 16px;
       }
 
-      /* ===== 玩家翻牌身分卡 ===== */
       .role-reveal-card {
         text-align: center;
         padding: 20px 14px;
@@ -520,7 +580,6 @@
         color: var(--gold);
       }
 
-      /* ===== 暗號訊息卡與狼人聊天 ===== */
       .sig-card {
         background: var(--card-2);
         border-left: 4px solid var(--violet);
@@ -575,7 +634,6 @@
         gap: 6px;
       }
 
-      /* ===== 投票條狀圖 ===== */
       .vote-option {
         display: flex;
         align-items: center;
@@ -611,7 +669,6 @@
         border-radius: 999px;
       }
 
-      /* ===== 表格 ===== */
       .table-wrap {
         overflow-x: auto;
       }
@@ -632,7 +689,6 @@
         font-size: 13px;
       }
 
-      /* ===== 彈窗與提示 ===== */
       .modal-backdrop {
         position: fixed;
         inset: 0;
@@ -646,7 +702,7 @@
       .modal {
         width: 100%;
         max-width: 560px;
-        max-height: 88vh;
+        max-height: 90vh;
         overflow-y: auto;
         background: var(--card);
         border: 1px solid rgba(245, 196, 81, 0.4);
@@ -693,15 +749,25 @@
           padding: 10px;
           padding-bottom: 40px;
         }
+        .qr-invite-layout {
+          flex-direction: column;
+          text-align: center;
+        }
+        .qr-info .row {
+          justify-content: center;
+        }
       }
     </style>
   </head>
   <body>
-    <!-- ===== 頂部房間狀態列（進入房間後顯示） ===== -->
+    <!-- ===== 頂部房間狀態列 ===== -->
     <header id="topbar" class="topbar hidden">
       <div class="topbar-inner">
         <div class="row">
           <span class="badge badge-gold" id="top-room-badge">房號 ----</span>
+          <button class="btn-sm btn-gold hidden" id="btn-open-qr" type="button">
+            📱 QR 邀請
+          </button>
           <button class="btn-sm btn-ghost" id="btn-copy-link" type="button">
             複製邀請連結
           </button>
@@ -726,7 +792,10 @@
         <div class="hero">
           <div class="hero-moon">🐺</div>
           <h1>月夜狼人殺｜主持控場與連線神器</h1>
-          <p>輸入姓名加入同房間・支援 1～12 位玩家・暗號密傳與即時投票同步</p>
+          <p>
+            輸入姓名或掃描 QR Code 加入同房間・支援 1～12
+            位玩家・暗號密傳與即時投票同步
+          </p>
           <div class="row" style="justify-content: center; margin-top: 12px">
             <span class="badge badge-gray" id="mode-badge"
               >檢查連線模式中...</span
@@ -758,6 +827,12 @@
           >」或將設定碼貼入程式碼頂端。
         </div>
 
+        <div
+          id="lobby-qr-banner"
+          class="gold-box hidden"
+          style="margin-bottom: 14px"
+        ></div>
+
         <div class="card">
           <h2 class="card-title">1. 先輸入你的姓名</h2>
           <input
@@ -773,8 +848,8 @@
           <div class="card">
             <h2 class="card-title">👑 我是主持人（建立房間）</h2>
             <p class="muted" style="margin-top: 0">
-              負責發牌、唸台詞、接收狼人/預言家/女巫暗號、控制投票與計分（主持人不佔
-              12 人玩家名額）。
+              負責發牌、唸台詞、接收狼人/預言家/女巫暗號、控制投票與計分（不佔
+              12 人玩家名額）。開房後自動產生 QR Code。
             </p>
             <label class="small muted" for="input-host-code"
               >自訂 4 位數房號（留空自動產生）</label
@@ -792,14 +867,14 @@
               id="btn-create-room"
               type="button"
             >
-              建立房間並開始控場
+              建立房間並產生 QR Code
             </button>
           </div>
 
           <div class="card">
             <h2 class="card-title">🎮 我是玩家（加入房間）</h2>
             <p class="muted" style="margin-top: 0">
-              輸入主持人提供的 4
+              掃描主持人的 QR Code 或輸入 4
               位數房號，即可接收你的秘密角色、發送暗號與參與線上投票。
             </p>
             <label class="small muted" for="input-join-code"
@@ -851,7 +926,6 @@
 
       <!-- ===== 畫面二：主持人控場台 ===== -->
       <section id="view-host" class="hidden">
-        <!-- 固定控場條：階段提醒、台詞提示、倒數計時 -->
         <div class="card">
           <div class="row-between">
             <div class="row">
@@ -885,7 +959,6 @@
           <div class="script-box" id="host-script-text">台詞提示載入中...</div>
           <div class="tip-box" id="host-tip-text">操作提醒載入中...</div>
 
-          <!-- 倒數計時器 -->
           <div
             class="row-between"
             style="
@@ -930,7 +1003,6 @@
           </div>
         </div>
 
-        <!-- 主持人分頁籤 -->
         <nav class="tabs" aria-label="主持人功能分頁">
           <button class="tab-btn active" data-host-tab="overview" type="button">
             🧩 總覽與存活
@@ -947,8 +1019,64 @@
           </button>
         </nav>
 
-        <!-- 分頁 1：角色配置與玩家存活標記 -->
+        <!-- 分頁 1：QR Code、角色配置與玩家存活 -->
         <div id="host-tab-overview">
+          <div id="host-qr-card" class="card">
+            <h3 class="card-title">
+              📱 邀請玩家掃描 QR Code 加入房間
+              <span class="badge badge-gold" id="qr-card-room-badge"
+                >房號 ----</span
+              >
+            </h3>
+            <div class="qr-invite-layout">
+              <div
+                class="qr-box"
+                id="qr-inline-box"
+                title="點擊放大顯示 QR Code"
+              >
+                <canvas id="qr-inline-canvas"></canvas>
+              </div>
+              <div class="qr-info">
+                <div class="small muted">也可手動輸入 4 位數房號：</div>
+                <div class="qr-code-huge" id="qr-inline-code">----</div>
+                <code class="qr-url-box" id="qr-inline-url">網址載入中...</code>
+                <div class="row">
+                  <button
+                    class="btn-sm btn-gold"
+                    id="btn-qr-enlarge"
+                    type="button"
+                  >
+                    🔍 放大顯示
+                  </button>
+                  <button
+                    class="btn-sm btn-violet"
+                    id="btn-qr-copy"
+                    type="button"
+                  >
+                    📋 複製連結
+                  </button>
+                  <button
+                    class="btn-sm btn-green"
+                    id="btn-qr-download-inline"
+                    type="button"
+                  >
+                    💾 下載 PNG
+                  </button>
+                </div>
+                <div
+                  id="qr-inline-warn"
+                  class="warn-box hidden"
+                  style="margin-top: 10px"
+                >
+                  ⚠️
+                  目前是以本機檔案（<code>file://</code>）開啟，手機無法開啟本機路徑。請上傳至
+                  <strong>GitHub Pages</strong
+                  >，或點「放大顯示」填入公開網址後再讓大家掃描。
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div id="host-config-card" class="card">
             <h3 class="card-title">
               角色預設組合與微調
@@ -976,7 +1104,7 @@
             <div id="role-cfg-grid" class="grid-3"></div>
             <div class="row-between" style="margin-top: 12px">
               <span class="muted small"
-                >調整完成後，確認人數一致即可隨機分配座位與角色。</span
+                >未配置的角色，主持人的詢問順序會自動跳過。</span
               >
               <button class="btn-gold" id="btn-deal-roles" type="button">
                 🎲 隨機發牌並開始遊戲
@@ -984,7 +1112,6 @@
             </div>
           </div>
 
-          <!-- 昨夜結算助手 -->
           <div id="host-night-resolve-card" class="card hidden">
             <h3 class="card-title">
               🌅 昨夜結算小幫手
@@ -1011,7 +1138,6 @@
             </div>
           </div>
 
-          <!-- 終局判定與再來一局 -->
           <div id="host-end-card" class="card">
             <div class="row-between">
               <div class="row">
@@ -1039,7 +1165,6 @@
             </div>
           </div>
 
-          <!-- 玩家列表與存活狀態標記 -->
           <div class="card">
             <h3 class="card-title">
               玩家存活標記面板（主持人視角）
@@ -1049,9 +1174,8 @@
           </div>
         </div>
 
-        <!-- 分頁 2：暗號收件匣與狼人密談監看 -->
+        <!-- 分頁 2：暗號收件匣與狼聊 -->
         <div id="host-tab-inbox" class="hidden">
-          <!-- 推播刀口給女巫 -->
           <div class="card">
             <h3 class="card-title">
               🧪 通知女巫今晚刀口
@@ -1089,7 +1213,6 @@
             </div>
           </div>
 
-          <!-- 預言家 / 女巫 / 守衛 暗號收件匣 -->
           <div class="card">
             <h3 class="card-title">
               📩 神職暗號收件匣（一鍵回傳結果）
@@ -1106,7 +1229,6 @@
             </div>
           </div>
 
-          <!-- 狼人密談監看與回覆 -->
           <div class="card">
             <h3 class="card-title">
               🐺 狼人密談頻道（主持人即時監看與提醒）
@@ -1152,7 +1274,7 @@
           </div>
         </div>
 
-        <!-- 分頁 3：即時投票控管 -->
+        <!-- 分頁 3：即時投票 -->
         <div id="host-tab-vote" class="hidden">
           <div class="card">
             <h3 class="card-title">
@@ -1184,7 +1306,7 @@
           </div>
         </div>
 
-        <!-- 分頁 4：自動計分與對局紀錄匯出 -->
+        <!-- 分頁 4：計分與紀錄 -->
         <div id="host-tab-score" class="hidden">
           <div class="card">
             <h3 class="card-title">
@@ -1195,35 +1317,29 @@
             </h3>
             <div class="grid-3" style="margin-bottom: 10px">
               <label class="small"
-                >勝方基礎分
-                <input
+                >勝方基礎分<input
                   id="score-win"
                   type="number"
                   min="0"
                   max="20"
                   value="3"
-                />
-              </label>
+              /></label>
               <label class="small"
-                >勝方存活加分
-                <input
+                >勝方存活加分<input
                   id="score-alive"
                   type="number"
                   min="0"
                   max="10"
                   value="1"
-                />
-              </label>
+              /></label>
               <label class="small"
-                >敗方參與分
-                <input
+                >敗方參與分<input
                   id="score-lose"
                   type="number"
                   min="0"
                   max="10"
                   value="1"
-                />
-              </label>
+              /></label>
             </div>
             <button class="btn-gold" id="btn-apply-score" type="button">
               套用本局自動計分並存檔
@@ -1272,7 +1388,6 @@
 
       <!-- ===== 畫面三：玩家專屬視角 ===== -->
       <section id="view-player" class="hidden">
-        <!-- 玩家階段與存活狀態 -->
         <div class="card">
           <div class="row-between">
             <div>
@@ -1286,11 +1401,9 @@
                 請保持此網頁開啟，並留意音效與畫面提醒。
               </div>
             </div>
-            <div class="row">
-              <span id="player-alive-badge" class="badge badge-green"
-                >存活中</span
-              >
-            </div>
+            <span id="player-alive-badge" class="badge badge-green"
+              >存活中</span
+            >
           </div>
           <div
             id="player-night-alert"
@@ -1299,7 +1412,6 @@
           ></div>
         </div>
 
-        <!-- 翻牌查看角色 -->
         <div class="card">
           <div
             id="role-reveal-card"
@@ -1316,7 +1428,6 @@
           </div>
         </div>
 
-        <!-- 狼人秘密通訊區（僅狼人可見） -->
         <div id="player-wolf-panel" class="card hidden">
           <h3 class="card-title">
             🐺 狼人秘密頻道
@@ -1382,7 +1493,6 @@
           </div>
         </div>
 
-        <!-- 預言家暗號面板（僅預言家可見） -->
         <div id="player-seer-panel" class="card hidden">
           <h3 class="card-title">🔮 預言家查驗暗號</h3>
           <p class="small muted" style="margin-top: 0">
@@ -1400,7 +1510,6 @@
           <div id="player-seer-history" style="margin-top: 12px"></div>
         </div>
 
-        <!-- 女巫暗號面板（僅女巫可見） -->
         <div id="player-witch-panel" class="card hidden">
           <h3 class="card-title">
             🧪 女巫用藥暗號
@@ -1443,7 +1552,6 @@
           <div id="player-witch-history"></div>
         </div>
 
-        <!-- 守衛暗號面板（僅守衛可見） -->
         <div id="player-guard-panel" class="card hidden">
           <h3 class="card-title">🛡️ 守衛守護暗號</h3>
           <p id="player-guard-last" class="small muted" style="margin-top: 0">
@@ -1464,7 +1572,6 @@
           <div id="player-guard-history" style="margin-top: 10px"></div>
         </div>
 
-        <!-- 即時線上投票區 -->
         <div id="player-vote-panel" class="card">
           <h3 class="card-title">
             🗳️ 即時線上投票
@@ -1477,13 +1584,11 @@
           </div>
         </div>
 
-        <!-- 終局身分揭曉 -->
         <div id="player-gameover-panel" class="card hidden">
           <h3 class="card-title">🎉 本局結束・全員身分揭曉</h3>
           <div id="player-gameover-content"></div>
         </div>
 
-        <!-- 公開玩家名單（僅顯示存活狀態，絕不顯示他人角色） -->
         <div class="card">
           <h3 class="card-title">
             房間玩家名單（<span id="player-roster-count">0</span> 人）
@@ -1492,6 +1597,77 @@
         </div>
       </section>
     </main>
+
+    <!-- ===== QR Code 放大彈窗 ===== -->
+    <div id="modal-qr" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="row-between" style="margin-bottom: 6px">
+          <h2 style="margin: 0; color: var(--gold); font-size: 20px">
+            📱 掃碼加入房間
+          </h2>
+          <button
+            class="btn-sm btn-ghost"
+            data-close-modal="modal-qr"
+            type="button"
+          >
+            關閉
+          </button>
+        </div>
+        <div class="qr-modal-center">
+          <div class="qr-box" style="padding: 14px; cursor: default">
+            <canvas id="qr-modal-canvas"></canvas>
+          </div>
+          <div class="small muted">房號</div>
+          <div class="qr-code-huge" id="qr-modal-code">----</div>
+          <code class="qr-url-box" id="qr-modal-url" style="width: 100%"></code>
+          <div id="qr-modal-meta" class="small muted"></div>
+        </div>
+        <div
+          id="qr-modal-warn"
+          class="warn-box hidden"
+          style="margin-bottom: 10px"
+        >
+          ⚠️
+          目前以本機檔案（<code>file://</code>）開啟，手機無法開啟本機路徑；請先上傳至
+          GitHub Pages，或在下方輸入你的公開網址後重新產生 QR Code。
+        </div>
+        <div style="margin-bottom: 12px">
+          <label class="small muted" for="input-qr-base-url"
+            >自訂公開網頁網址（選填，預設自動使用目前網址）</label
+          >
+          <div class="row" style="margin-top: 6px">
+            <input
+              id="input-qr-base-url"
+              type="url"
+              placeholder="例：https://你的帳號.github.io/werewolf/index.html"
+              style="flex: 1; min-width: 190px"
+            />
+            <button
+              class="btn-sm btn-gold"
+              id="btn-qr-apply-base"
+              type="button"
+            >
+              套用
+            </button>
+            <button
+              class="btn-sm btn-ghost"
+              id="btn-qr-reset-base"
+              type="button"
+            >
+              還原
+            </button>
+          </div>
+        </div>
+        <div class="row" style="justify-content: center">
+          <button class="btn-violet" id="btn-qr-copy-modal" type="button">
+            📋 複製邀請連結
+          </button>
+          <button class="btn-green" id="btn-qr-download-modal" type="button">
+            💾 下載 QR Code PNG
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- ===== Firebase 設定彈窗 ===== -->
     <div id="modal-firebase" class="modal-backdrop hidden">
@@ -1509,22 +1685,16 @@
           </button>
         </div>
         <p class="small muted" style="margin-top: 0">
-          直接將 Firebase 專案中的 <code>firebaseConfig</code>（含
+          貼上你的 <code>firebaseConfig</code>（含
           <code>apiKey</code
-          >、<code>databaseURL</code>、<code>projectId</code>）整段貼到下方即可。設定好並確定要放上
-          GitHub Pages 給所有人免設定遊玩時，也可直接貼進本檔案頂端的
-          <code>DEFAULT_FIREBASE_CONFIG</code>。
+          >、<code>databaseURL</code>、<code>projectId</code>）。正式上傳 GitHub
+          Pages 時，建議直接寫進檔案頂端 <code>DEFAULT_FIREBASE_CONFIG</code>。
         </p>
         <textarea
           id="textarea-fb-config"
           placeholder='貼上整段 firebaseConfig，例如：&#10;{&#10;  apiKey: "AIza...",&#10;  authDomain: "xxx.firebaseapp.com",&#10;  databaseURL: "https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app",&#10;  projectId: "xxx"&#10;}'
         ></textarea>
-        <div class="tip-box" style="margin: 10px 0">
-          <strong>設定小步驟：</strong>① 前往 Firebase 控制台建立免費專案 → ②
-          啟用「Realtime Database」（選擇測試模式讀寫權限）→ ③ 在「專案設定 →
-          網頁應用程式」複製設定碼貼進上方。
-        </div>
-        <div class="row-between">
+        <div class="row-between" style="margin-top: 12px">
           <button class="btn-ghost" id="btn-fb-use-local" type="button">
             切回本機測試模式
           </button>
@@ -1559,29 +1729,28 @@
           "
         >
           <li>
+            <strong>QR Code 入房</strong
+            >：主持人開房後，玩家以手機掃碼即可自動帶入 4 位數房號。
+          </li>
+          <li>
             <strong>狼人陣營</strong
-            >：每晚互相透過密談區討論並選出刀口，目標使狼人存活數 ≥ 好人存活數。
+            >：每晚互相透過密談區討論並選定刀口，目標使狼人存活數 ≥ 好人存活數。
           </li>
           <li>
             <strong>預言家（好人）</strong
-            >：每晚透過手機送出查驗對象暗號，由主持人一鍵回傳「好人／狼人」。
+            >：每晚向主持人查驗一名玩家，等待回傳好人或狼人。
           </li>
           <li>
             <strong>女巫（好人）</strong
-            >：擁有解藥與毒藥各一瓶；收到主持人告知刀口後回傳救人、毒殺或不用藥。
+            >：擁有解藥與毒藥各一瓶，收到刀口後回傳救人、毒殺或不用藥。
           </li>
           <li>
             <strong>獵人（好人）</strong
-            >：若非被毒殺出局，可發動技能帶走一名存活玩家。
+            >：若非被毒殺出局，可開槍帶走一名存活玩家。
           </li>
           <li>
             <strong>守衛（好人）</strong
-            >：每晚守護一名玩家免受狼刀（不可連續兩晚同人；與解藥同目標依常見規則視同倒牌，主持人可手動確認）。
-          </li>
-          <li>
-            <strong>投票與計分</strong
-            >：白天由主持人開啟即時線上投票同步，終局自動計算積分並留存於瀏覽器，支援
-            CSV 匯出。
+            >：每晚守護一名玩家免受狼刀，不可連續兩晚守護同人。
           </li>
         </ul>
       </div>
@@ -1610,8 +1779,8 @@
 
     <script>
       /* =====================================================================
-       ★ GitHub Pages 上線前請在此填入你的 Firebase 設定（免讓玩家手動輸入）
-       若保持空白，程式會自動啟用「本機多開測試模式」（同電腦多開分頁即可測試）。
+       ★ GitHub Pages 上線前請在此填入你的 Firebase 設定
+       若保持空白，會自動使用「本機多開測試模式」。
        ===================================================================== */
       const DEFAULT_FIREBASE_CONFIG = {
         apiKey: "AIzaSyAXBFuOqhLARlRkWt7OCVpj6D7eIyAzx4w",
@@ -1621,7 +1790,318 @@
         projectId: "werewolf-moonlit-night",
       };
 
-      /* ===== 常數定義：角色、預設組合、主持階段台詞 ===== */
+      /* ===== 內建零相依 QR Code 產生器（Byte Mode・容錯 M・V1~V10） ===== */
+      const PureQR = (() => {
+        const GF_EXP = new Uint8Array(512),
+          GF_LOG = new Uint8Array(256);
+        let gx = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = gx;
+          GF_LOG[gx] = i;
+          gx <<= 1;
+          if (gx & 0x100) gx ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+        const gfMul = (a, b) =>
+          a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+        const VERSIONS_M = [
+          [1, 16, 10, 1, 16, 0, 0, []],
+          [2, 28, 16, 1, 28, 0, 0, [6, 18]],
+          [3, 44, 26, 1, 44, 0, 0, [6, 22]],
+          [4, 64, 18, 2, 32, 0, 0, [6, 26]],
+          [5, 86, 24, 2, 43, 0, 0, [6, 30]],
+          [6, 108, 16, 4, 27, 0, 0, [6, 34]],
+          [7, 124, 18, 4, 31, 0, 0, [6, 22, 38]],
+          [8, 154, 22, 2, 38, 2, 39, [6, 24, 42]],
+          [9, 182, 22, 3, 36, 2, 37, [6, 26, 46]],
+          [10, 216, 26, 4, 43, 1, 44, [6, 28, 50]],
+        ];
+        const toUtf8 = (s) =>
+          typeof TextEncoder !== "undefined"
+            ? Array.from(new TextEncoder().encode(s))
+            : Array.from(unescape(encodeURIComponent(s)), (c) =>
+                c.charCodeAt(0),
+              );
+        const rsGen = (len) => {
+          let g = [1];
+          for (let i = 0; i < len; i++) {
+            const n = new Array(g.length + 1).fill(0),
+              f = GF_EXP[i];
+            for (let j = 0; j < g.length; j++) {
+              n[j] ^= g[j];
+              n[j + 1] ^= gfMul(g[j], f);
+            }
+            g = n;
+          }
+          return g;
+        };
+        const rsRem = (data, gen, len) => {
+          const rem = new Array(len).fill(0);
+          for (let i = 0; i < data.length; i++) {
+            const f = data[i] ^ rem[0];
+            rem.shift();
+            rem.push(0);
+            if (f) for (let j = 0; j < len; j++) rem[j] ^= gfMul(gen[j + 1], f);
+          }
+          return rem;
+        };
+        const maskCond = (m, r, c) =>
+          [
+            (r + c) % 2 === 0,
+            r % 2 === 0,
+            c % 3 === 0,
+            (r + c) % 3 === 0,
+            (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+            ((r * c) % 2) + ((r * c) % 3) === 0,
+            (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+            (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
+          ][m];
+        const countPat = (s, p) => {
+          let c = 0,
+            i = 0;
+          while ((i = s.indexOf(p, i)) !== -1) {
+            c++;
+            i++;
+          }
+          return c;
+        };
+        const penalty = (mat) => {
+          const N = mat.length;
+          let sc = 0,
+            dark = 0;
+          for (let r = 0; r < N; r++) {
+            let rl = 1,
+              rs = mat[r][0] ? "1" : "0";
+            if (mat[r][0]) dark++;
+            for (let c = 1; c < N; c++) {
+              if (mat[r][c]) dark++;
+              rs += mat[r][c] ? "1" : "0";
+              if (mat[r][c] === mat[r][c - 1]) rl++;
+              else {
+                if (rl >= 5) sc += 3 + (rl - 5);
+                rl = 1;
+              }
+            }
+            if (rl >= 5) sc += 3 + (rl - 5);
+            const pr = "0000" + rs + "0000";
+            sc +=
+              (countPat(pr, "10111010000") + countPat(pr, "00001011101")) * 40;
+          }
+          for (let c = 0; c < N; c++) {
+            let rl = 1,
+              cs = mat[0][c] ? "1" : "0";
+            for (let r = 1; r < N; r++) {
+              cs += mat[r][c] ? "1" : "0";
+              if (mat[r][c] === mat[r - 1][c]) rl++;
+              else {
+                if (rl >= 5) sc += 3 + (rl - 5);
+                rl = 1;
+              }
+            }
+            if (rl >= 5) sc += 3 + (rl - 5);
+            const pc = "0000" + cs + "0000";
+            sc +=
+              (countPat(pc, "10111010000") + countPat(pc, "00001011101")) * 40;
+          }
+          for (let r = 0; r < N - 1; r++)
+            for (let c = 0; c < N - 1; c++) {
+              const v = mat[r][c];
+              if (
+                v === mat[r][c + 1] &&
+                v === mat[r + 1][c] &&
+                v === mat[r + 1][c + 1]
+              )
+                sc += 3;
+            }
+          return (
+            sc + Math.floor(Math.abs((dark * 100) / (N * N) - 50) / 5) * 10
+          );
+        };
+        function encodeMatrix(text) {
+          const bytes = toUtf8(text);
+          const spec = VERSIONS_M.find(
+            (v) => 4 + (v[0] <= 9 ? 8 : 16) + bytes.length * 8 <= v[1] * 8,
+          );
+          if (!spec)
+            throw new Error(
+              "邀請網址過長（上限 213 位元組），請改用較短的網址",
+            );
+          const [ver, totalData, ecLen, g1B, g1D, g2B, g2D, aligns] = spec;
+          const bits = [],
+            push = (val, len) => {
+              for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+            };
+          push(0b0100, 4);
+          push(bytes.length, ver <= 9 ? 8 : 16);
+          bytes.forEach((b) => push(b, 8));
+          push(0, Math.min(4, totalData * 8 - bits.length));
+          while (bits.length % 8) bits.push(0);
+          const dataBytes = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            dataBytes.push(b);
+          }
+          for (let p = 0; dataBytes.length < totalData; p++)
+            dataBytes.push(p % 2 ? 0x11 : 0xec);
+          const gen = rsGen(ecLen),
+            blocks = [];
+          let off = 0;
+          for (let i = 0; i < g1B; i++) {
+            const d = dataBytes.slice(off, off + g1D);
+            off += g1D;
+            blocks.push({ d, e: rsRem(d, gen, ecLen) });
+          }
+          for (let i = 0; i < g2B; i++) {
+            const d = dataBytes.slice(off, off + g2D);
+            off += g2D;
+            blocks.push({ d, e: rsRem(d, gen, ecLen) });
+          }
+          const codewords = [];
+          for (let i = 0; i < Math.max(g1D, g2D); i++)
+            blocks.forEach((b) => {
+              if (i < b.d.length) codewords.push(b.d[i]);
+            });
+          for (let i = 0; i < ecLen; i++)
+            blocks.forEach((b) => codewords.push(b.e[i]));
+          const N = 17 + 4 * ver,
+            base = Array.from({ length: N }, () => new Array(N).fill(false)),
+            isFn = Array.from({ length: N }, () => new Array(N).fill(false));
+          const setFn = (r, c, v) => {
+            base[r][c] = !!v;
+            isFn[r][c] = true;
+          };
+          const finder = (r0, c0) => {
+            for (let dr = -1; dr <= 7; dr++)
+              for (let dc = -1; dc <= 7; dc++) {
+                const r = r0 + dr,
+                  c = c0 + dc;
+                if (r < 0 || r >= N || c < 0 || c >= N) continue;
+                const inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+                setFn(
+                  r,
+                  c,
+                  inB &&
+                    (dr === 0 ||
+                      dr === 6 ||
+                      dc === 0 ||
+                      dc === 6 ||
+                      (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)),
+                );
+              }
+          };
+          finder(0, 0);
+          finder(0, N - 7);
+          finder(N - 7, 0);
+          for (let i = 8; i < N - 8; i++) {
+            if (!isFn[6][i]) setFn(6, i, i % 2 === 0);
+            if (!isFn[i][6]) setFn(i, 6, i % 2 === 0);
+          }
+          for (let i = 0; i < aligns.length; i++)
+            for (let j = 0; j < aligns.length; j++) {
+              if (
+                (i === 0 && j === 0) ||
+                (i === 0 && j === aligns.length - 1) ||
+                (i === aligns.length - 1 && j === 0)
+              )
+                continue;
+              for (let dr = -2; dr <= 2; dr++)
+                for (let dc = -2; dc <= 2; dc++)
+                  setFn(
+                    aligns[i] + dr,
+                    aligns[j] + dc,
+                    Math.max(Math.abs(dr), Math.abs(dc)) !== 1,
+                  );
+            }
+          setFn(N - 8, 8, true);
+          const putFmt = (mat, mark, m) => {
+            let d = m << 10;
+            for (let i = 4; i >= 0; i--)
+              if ((d >>> (i + 10)) & 1) d ^= 0x537 << i;
+            const f = ((m << 10) | d) ^ 0x5412,
+              put = (r, c, v) => {
+                mat[r][c] = v;
+                if (mark) isFn[r][c] = true;
+              };
+            for (let i = 0; i <= 5; i++)
+              put(8, i, ((f >>> (14 - i)) & 1) !== 0);
+            put(8, 7, ((f >>> 8) & 1) !== 0);
+            put(8, 8, ((f >>> 7) & 1) !== 0);
+            put(7, 8, ((f >>> 6) & 1) !== 0);
+            for (let i = 0; i <= 5; i++)
+              put(5 - i, 8, ((f >>> (5 - i)) & 1) !== 0);
+            for (let i = 0; i < 7; i++)
+              put(N - 1 - i, 8, ((f >>> (14 - i)) & 1) !== 0);
+            for (let i = 0; i < 8; i++)
+              put(8, N - 8 + i, ((f >>> (7 - i)) & 1) !== 0);
+          };
+          putFmt(base, true, 0);
+          if (ver >= 7) {
+            let d = ver << 12;
+            for (let i = 5; i >= 0; i--)
+              if ((d >>> (i + 12)) & 1) d ^= 0x1f25 << i;
+            const vb = (ver << 12) | d;
+            for (let i = 0; i < 18; i++) {
+              const b = ((vb >>> i) & 1) !== 0;
+              setFn(N - 11 + (i % 3), Math.floor(i / 3), b);
+              setFn(Math.floor(i / 3), N - 11 + (i % 3), b);
+            }
+          }
+          let bi = 0,
+            tb = codewords.length * 8;
+          for (let right = N - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let v = 0; v < N; v++)
+              for (let j = 0; j < 2; j++) {
+                const c = right - j,
+                  r = ((right + 1) & 2) === 0 ? N - 1 - v : v;
+                if (!isFn[r][c] && bi < tb) {
+                  base[r][c] =
+                    ((codewords[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0;
+                  bi++;
+                }
+              }
+          }
+          let best = null,
+            bestSc = Infinity;
+          for (let m = 0; m < 8; m++) {
+            const mat = base.map((row) => row.slice());
+            for (let r = 0; r < N; r++)
+              for (let c = 0; c < N; c++)
+                if (!isFn[r][c] && maskCond(m, r, c)) mat[r][c] = !mat[r][c];
+            putFmt(mat, false, m);
+            const sc = penalty(mat);
+            if (sc < bestSc) {
+              bestSc = sc;
+              best = mat;
+            }
+          }
+          return { version: ver, matrix: best };
+        }
+        function drawToCanvas(canvas, text, targetPx = 220) {
+          const { version, matrix } = encodeMatrix(text);
+          const n = matrix.length,
+            q = 4,
+            total = n + q * 2,
+            scale = Math.max(3, Math.floor(targetPx / total)),
+            size = total * scale;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.imageSmoothingEnabled = false;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = "#000000";
+          for (let r = 0; r < n; r++)
+            for (let c = 0; c < n; c++)
+              if (matrix[r][c])
+                ctx.fillRect((c + q) * scale, (r + q) * scale, scale, scale);
+          return { version, size };
+        }
+        return { drawToCanvas };
+      })();
+
+      /* ===== 常數定義 ===== */
       const ROLES = {
         werewolf: {
           name: "狼人",
@@ -1674,6 +2154,12 @@
         "hunter",
         "guard",
       ];
+      const ROLE_PHASE_MAP = {
+        NIGHT_GUARD: "guard",
+        NIGHT_WOLF: "werewolf",
+        NIGHT_WITCH: "witch",
+        NIGHT_SEER: "seer",
+      };
 
       const PRESETS = {
         6: { werewolf: 2, villager: 2, seer: 1, witch: 1, hunter: 0, guard: 0 },
@@ -1703,7 +2189,7 @@
           name: "準備階段",
           isNight: false,
           script:
-            "歡迎大家來到月夜狼人殺！請確認自己的手機已經輸入姓名並進入房間，準備好我們就開始發牌。",
+            "歡迎大家來到月夜狼人殺！請掃描 QR Code 或輸入房號加入房間，準備好我們就開始發牌。",
           tip: "核對在線玩家人數（最多 12 人）與角色配置總數一致後，按「隨機發牌並開始遊戲」。",
         },
         {
@@ -1720,7 +2206,7 @@
           isNight: true,
           script:
             "守衛請睜眼。請在手機上選擇今晚要守護的對象（不能連續兩晚守同一人），送出後請閉眼。",
-          tip: "若本局無守衛或守衛已出局，可略過或照唸默數 10 秒偽裝；收到暗號後於收件匣點「確認守護」。",
+          tip: "收到暗號後於「暗號與狼聊」分頁點「確認守護」；若守衛已出局可默數 10 秒偽裝。",
         },
         {
           id: "NIGHT_WOLF",
@@ -1736,7 +2222,7 @@
           isNight: true,
           script:
             "女巫請睜眼。請看手機上的今晚倒牌通知，並選擇使用解藥、毒藥或今晚不用藥。完成後請閉眼。",
-          tip: "先在「暗號與狼聊」分頁按「通知女巫此人倒牌／平安夜」（若解藥已用完通常不再告知刀口），再一鍵確認女巫暗號。",
+          tip: "先按「通知女巫此人倒牌／平安夜」（若解藥已用完通常不再告知刀口），再一鍵確認女巫暗號。",
         },
         {
           id: "NIGHT_SEER",
@@ -1744,7 +2230,7 @@
           isNight: true,
           script:
             "預言家請睜眼。請在手機選擇今晚想查驗的玩家，等待回傳好人或狼人結果。確認完請閉眼。",
-          tip: "若預言家已出局請默數 10 秒偽裝；收到查驗暗號後系統會標示真實身分，一鍵回傳好人／狼人即可。",
+          tip: "收到查驗暗號後系統會標示真實身分，一鍵回傳好人／狼人即可；若預言家已出局請默數 10 秒偽裝。",
         },
         {
           id: "DAY_ANNOUNCE",
@@ -1759,7 +2245,7 @@
           isNight: false,
           script:
             "現在進入自由發言／輪流發言階段，請每位存活玩家依序表述你的資訊與推理，時間到請換下一位。",
-          tip: "可配合上方倒數計時器（60／90／120 秒）控場，倒數最後 10 秒與歸零會有提示音。",
+          tip: "可配合上方倒數計時器控場，倒數最後 10 秒與歸零會有提示音。",
         },
         {
           id: "DAY_VOTE",
@@ -1783,19 +2269,21 @@
           isNight: false,
           script:
             "恭喜獲勝陣營！現在系統已公開全員身分，我們一起來覆盤這局的精彩操作吧！",
-          tip: "請至「計分與紀錄」確認並按「套用本局自動計分」，亦可隨時匯出 CSV 戰績總表。",
+          tip: "請至「計分與紀錄」按「套用本局自動計分」，亦可隨時匯出 CSV 戰績總表。",
         },
       ];
 
       const STORAGE_KEY_FB = "werewolf_fb_config_v1";
       const STORAGE_KEY_DATA = "werewolf_history_data_v1";
       const STORAGE_KEY_MUTE = "werewolf_muted_v1";
+      const STORAGE_KEY_QR_BASE = "werewolf_qr_base_url_v1";
       const MAX_PLAYERS = 12;
 
       /* ===== 全域狀態 ===== */
       let audioCtx = null;
       let isMuted = localStorage.getItem(STORAGE_KEY_MUTE) === "1";
-      let session = null; // { roomCode, playerId, name, isHost }
+      let customQrBaseUrl = localStorage.getItem(STORAGE_KEY_QR_BASE) || "";
+      let session = null;
       let roomData = null;
       let unsubRoom = null;
       let currentHostTab = "overview";
@@ -1809,11 +2297,12 @@
       let initialSnapshotDone = false;
       let prevAliveOptionsKey = "";
       let prevVoteKey = "";
+      let lastInlineQrUrl = "";
 
-      /* ===== 小工具函式 ===== */
+      /* ===== 工具函式 ===== */
       const $ = (id) => document.getElementById(id);
-      function esc(s) {
-        return String(s ?? "").replace(
+      const esc = (s) =>
+        String(s ?? "").replace(
           /[&<>"']/g,
           (c) =>
             ({
@@ -1824,19 +2313,47 @@
               "'": "&#39;",
             })[c],
         );
-      }
-      function uid(prefix = "k") {
-        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-      }
-      function fmtTime(sec) {
+      const uid = (p = "k") =>
+        `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      const fmtTime = (sec) => {
         const s = Math.max(0, Math.ceil(sec));
         return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-      }
-      function fmtClock(ts) {
+      };
+      const fmtClock = (ts) => {
         if (!ts) return "";
         const d = new Date(ts);
         return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      };
+      const objValues = (o) =>
+        o && typeof o === "object" ? Object.values(o).filter(Boolean) : [];
+      const getPlayersSorted = (r) =>
+        objValues(r?.players).sort(
+          (a, b) =>
+            (a.seat || 99) - (b.seat || 99) ||
+            (a.joinedAt || 0) - (b.joinedAt || 0),
+        );
+      const getPhaseObj = (id) => PHASES.find((p) => p.id === id) || PHASES[0];
+
+      function getActivePhases() {
+        const cfg = roomData?.config || {};
+        return PHASES.filter((p) => {
+          const req = ROLE_PHASE_MAP[p.id];
+          return !req || Number(cfg[req] || 0) > 0;
+        });
       }
+
+      function syncPhaseSelectOptions() {
+        const sel = $("host-phase-select");
+        if (!sel) return;
+        const cfg = roomData?.config || {};
+        sel.innerHTML = PHASES.map((p) => {
+          const req = ROLE_PHASE_MAP[p.id];
+          const disabled = req && Number(cfg[req] || 0) <= 0;
+          return `<option value="${p.id}" ${disabled ? "disabled" : ""}>${disabled ? `${p.name}（本局無・跳過）` : p.name}</option>`;
+        }).join("");
+        sel.value = roomData?.state?.phase || "LOBBY";
+      }
+
       function toast(msg, ms = 2500) {
         const el = $("toast");
         el.textContent = msg;
@@ -1844,23 +2361,83 @@
         clearTimeout(toast._t);
         toast._t = setTimeout(() => el.classList.remove("show"), ms);
       }
-      function objValues(o) {
-        return o && typeof o === "object"
-          ? Object.values(o).filter(Boolean)
-          : [];
-      }
-      function getPlayersSorted(r) {
-        return objValues(r?.players).sort(
-          (a, b) =>
-            (a.seat || 99) - (b.seat || 99) ||
-            (a.joinedAt || 0) - (b.joinedAt || 0),
+
+      /* ===== QR Code 工具 ===== */
+      const normalizeBaseUrl = (raw) =>
+        String(raw || "")
+          .trim()
+          .split("#")[0]
+          .split("?")[0];
+      const getInviteUrl = () =>
+        `${normalizeBaseUrl(customQrBaseUrl || location.href)}?room=${session?.roomCode || ""}`;
+      const isInviteLocalFile = () =>
+        getInviteUrl().toLowerCase().startsWith("file://");
+
+      function copyInviteLink() {
+        if (!session) return;
+        const link = getInviteUrl();
+        navigator.clipboard?.writeText(link).then(
+          () => toast(`已複製邀請連結（房號 ${session.roomCode}）`),
+          () => toast(`房號：${session.roomCode}（瀏覽器未允許自動複製）`),
         );
       }
-      function getPhaseObj(id) {
-        return PHASES.find((p) => p.id === id) || PHASES[0];
+
+      function downloadQrCanvas(canvas) {
+        if (!session || !canvas) return;
+        try {
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = `月夜狼人殺_房號${session.roomCode}_QRCode.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          toast("已下載 QR Code PNG 圖片！");
+        } catch (err) {
+          toast("下載 QR Code 失敗，請改用截圖分享");
+        }
       }
 
-      /* ===== Web Audio API 簡易提示音（免外部 MP3） ===== */
+      function renderHostQrInline(st) {
+        const card = $("host-qr-card");
+        card.classList.toggle("hidden", !!st.started);
+        if (st.started) return;
+        const url = getInviteUrl();
+        $("qr-card-room-badge").textContent = `房號 ${session.roomCode}`;
+        $("qr-inline-code").textContent = session.roomCode;
+        $("qr-inline-url").textContent = url;
+        $("qr-inline-warn").classList.toggle("hidden", !isInviteLocalFile());
+        if (url !== lastInlineQrUrl) {
+          lastInlineQrUrl = url;
+          try {
+            PureQR.drawToCanvas($("qr-inline-canvas"), url, 196);
+          } catch (e) {
+            toast(e.message);
+          }
+        }
+      }
+
+      function openQrModal() {
+        if (!session) return;
+        const url = getInviteUrl();
+        $("qr-modal-code").textContent = session.roomCode;
+        $("qr-modal-url").textContent = url;
+        $("qr-modal-warn").classList.toggle("hidden", !isInviteLocalFile());
+        $("input-qr-base-url").value =
+          customQrBaseUrl ||
+          (location.protocol !== "file:"
+            ? normalizeBaseUrl(location.href)
+            : "");
+        try {
+          const info = PureQR.drawToCanvas($("qr-modal-canvas"), url, 310);
+          $("qr-modal-meta").textContent =
+            `QR 版本 V${info.version}・容錯等級 M・離線向量級繪製`;
+        } catch (e) {
+          $("qr-modal-meta").textContent = e.message;
+        }
+        $("modal-qr").classList.remove("hidden");
+      }
+
+      /* ===== Web Audio API 提示音 ===== */
       function playTone(kind = "chime") {
         if (isMuted) return;
         try {
@@ -1869,8 +2446,8 @@
           if (audioCtx.state === "suspended") audioCtx.resume();
           const now = audioCtx.currentTime;
           const beep = (freq, dur, start = 0, vol = 0.08, type = "sine") => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            const osc = audioCtx.createOscillator(),
+              gain = audioCtx.createGain();
             osc.type = type;
             osc.frequency.setValueAtTime(freq, now + start);
             gain.gain.setValueAtTime(vol, now + start);
@@ -1894,106 +2471,87 @@
         } catch (_) {}
       }
 
-      function updateMuteUI() {
+      const updateMuteUI = () => {
         $("btn-mute-lobby").textContent = isMuted ? "🔇 音效關" : "🔊 音效開";
         $("btn-mute-top").textContent = isMuted ? "🔇" : "🔊";
-      }
+      };
 
-      /* ===== 資料庫抽象層：支援 Firebase 即時同步 ＋ 本機多開測試模式 ===== */
+      /* ===== 資料庫抽象層：Firebase ＋ 本機多開測試 ===== */
       const DB = {
         mode: "local",
         fbDb: null,
         offset: 0,
         bc: null,
-
         getActiveConfig() {
           try {
-            const saved = JSON.parse(
+            const s = JSON.parse(
               localStorage.getItem(STORAGE_KEY_FB) || "null",
             );
-            if (saved && saved.apiKey && saved.databaseURL) return saved;
+            if (s?.apiKey && s?.databaseURL) return s;
           } catch (_) {}
-          if (
-            DEFAULT_FIREBASE_CONFIG.apiKey &&
+          return DEFAULT_FIREBASE_CONFIG.apiKey &&
             DEFAULT_FIREBASE_CONFIG.databaseURL
-          ) {
-            return DEFAULT_FIREBASE_CONFIG;
-          }
-          return null;
+            ? DEFAULT_FIREBASE_CONFIG
+            : null;
         },
-
         init() {
           const cfg = this.getActiveConfig();
           if (cfg && typeof firebase !== "undefined") {
             try {
               if (!firebase.apps.length) firebase.initializeApp(cfg);
-              else {
-                const cur = firebase.app().options;
-                if (
-                  cur.databaseURL !== cfg.databaseURL ||
-                  cur.apiKey !== cfg.apiKey
-                ) {
-                  // 設定已變更，提醒重整重新初始化
-                  location.reload();
-                  return;
-                }
+              else if (
+                firebase.app().options.databaseURL !== cfg.databaseURL ||
+                firebase.app().options.apiKey !== cfg.apiKey
+              ) {
+                location.reload();
+                return;
               }
               this.fbDb = firebase.database();
               this.mode = "firebase";
               this.fbDb.ref(".info/serverTimeOffset").on("value", (snap) => {
                 this.offset = snap.val() || 0;
               });
-            } catch (err) {
-              console.error("Firebase init failed:", err);
+            } catch (e) {
               this.mode = "local";
               toast("Firebase 初始化失敗，暫切本機測試模式");
             }
           } else {
             this.mode = "local";
-            if (!this.bc && typeof BroadcastChannel !== "undefined") {
+            if (!this.bc && typeof BroadcastChannel !== "undefined")
               this.bc = new BroadcastChannel("werewolf_local_sync_v1");
-            }
           }
-          this.renderModeUI();
+          $("mode-badge").className =
+            `badge ${this.mode === "firebase" ? "badge-green" : "badge-gold"}`;
+          $("mode-badge").textContent =
+            this.mode === "firebase"
+              ? "🟢 Firebase 雲端即時連線"
+              : "🟡 本機多開測試模式";
+          $("local-mode-banner").classList.toggle(
+            "hidden",
+            this.mode === "firebase",
+          );
         },
-
-        renderModeUI() {
-          const badge = $("mode-badge");
-          const banner = $("local-mode-banner");
-          if (this.mode === "firebase") {
-            badge.className = "badge badge-green";
-            badge.textContent = "🟢 Firebase 雲端即時連線";
-            banner.classList.add("hidden");
-          } else {
-            badge.className = "badge badge-gold";
-            badge.textContent = "🟡 本機多開測試模式";
-            banner.classList.remove("hidden");
-          }
-        },
-
         getNow() {
           return Date.now() + this.offset;
         },
-        _localKey(code) {
-          return `werewolf_local_room_${code}`;
+        _k(c) {
+          return `werewolf_local_room_${c}`;
         },
-        _readLocal(code) {
+        _read(c) {
           try {
-            return JSON.parse(
-              localStorage.getItem(this._localKey(code)) || "null",
-            );
+            return JSON.parse(localStorage.getItem(this._k(c)) || "null");
           } catch (_) {
             return null;
           }
         },
-        _writeLocal(code, obj) {
-          localStorage.setItem(this._localKey(code), JSON.stringify(obj));
-          if (this.bc) this.bc.postMessage({ code, ts: Date.now() });
+        _write(c, o) {
+          localStorage.setItem(this._k(c), JSON.stringify(o));
+          if (this.bc) this.bc.postMessage({ code: c, ts: Date.now() });
           window.dispatchEvent(
-            new CustomEvent("ww-local-update", { detail: { code } }),
+            new CustomEvent("ww-local-update", { detail: { code: c } }),
           );
         },
-        _applyLocalPath(obj, path, val, mode) {
+        _apply(obj, path, val, mode) {
           if (!path) return val;
           const root = obj ? JSON.parse(JSON.stringify(obj)) : {};
           const parts = path.split("/").filter(Boolean);
@@ -2013,99 +2571,67 @@
           else cur[leaf] = val;
           return root;
         },
-
-        async getRoom(code) {
-          if (this.mode === "firebase") {
-            const snap = await this.fbDb.ref(`rooms/${code}`).once("value");
-            return snap.val();
-          }
-          return this._readLocal(code);
+        async getRoom(c) {
+          return this.mode === "firebase"
+            ? (await this.fbDb.ref(`rooms/${c}`).once("value")).val()
+            : this._read(c);
         },
-
-        subscribe(code, cb) {
+        subscribe(c, cb) {
           if (this.mode === "firebase") {
-            const ref = this.fbDb.ref(`rooms/${code}`);
-            const handler = (snap) => cb(snap.val());
-            ref.on("value", handler);
-            return () => ref.off("value", handler);
+            const ref = this.fbDb.ref(`rooms/${c}`),
+              h = (s) => cb(s.val());
+            ref.on("value", h);
+            return () => ref.off("value", h);
           }
-          const fire = () => cb(this._readLocal(code));
-          const onStorage = (e) => {
-            if (e.key === this._localKey(code)) fire();
-          };
-          const onCustom = (e) => {
-            if (e.detail?.code === code) fire();
-          };
-          const onBc = (e) => {
-            if (e.data?.code === code) fire();
-          };
-          window.addEventListener("storage", onStorage);
-          window.addEventListener("ww-local-update", onCustom);
-          if (this.bc) this.bc.addEventListener("message", onBc);
+          const fire = () => cb(this._read(c));
+          const onS = (e) => {
+              if (e.key === this._k(c)) fire();
+            },
+            onC = (e) => {
+              if (e.detail?.code === c) fire();
+            },
+            onB = (e) => {
+              if (e.data?.code === c) fire();
+            };
+          window.addEventListener("storage", onS);
+          window.addEventListener("ww-local-update", onC);
+          if (this.bc) this.bc.addEventListener("message", onB);
           setTimeout(fire, 0);
           return () => {
-            window.removeEventListener("storage", onStorage);
-            window.removeEventListener("ww-local-update", onCustom);
-            if (this.bc) this.bc.removeEventListener("message", onBc);
+            window.removeEventListener("storage", onS);
+            window.removeEventListener("ww-local-update", onC);
+            if (this.bc) this.bc.removeEventListener("message", onB);
           };
         },
-
-        async setPath(code, path, val) {
-          if (this.mode === "firebase") {
-            const p = path ? `rooms/${code}/${path}` : `rooms/${code}`;
-            return this.fbDb.ref(p).set(val);
-          }
-          const next = this._applyLocalPath(
-            this._readLocal(code),
-            path,
-            val,
-            "set",
-          );
-          this._writeLocal(code, next);
+        async setPath(c, p, v) {
+          return this.mode === "firebase"
+            ? this.fbDb.ref(p ? `rooms/${c}/${p}` : `rooms/${c}`).set(v)
+            : this._write(c, this._apply(this._read(c), p, v, "set"));
         },
-
-        async updatePath(code, path, partial) {
-          if (this.mode === "firebase") {
-            const p = path ? `rooms/${code}/${path}` : `rooms/${code}`;
-            return this.fbDb.ref(p).update(partial);
-          }
-          const next = this._applyLocalPath(
-            this._readLocal(code),
-            path,
-            partial,
-            "update",
-          );
-          this._writeLocal(code, next);
+        async updatePath(c, p, v) {
+          return this.mode === "firebase"
+            ? this.fbDb.ref(p ? `rooms/${c}/${p}` : `rooms/${c}`).update(v)
+            : this._write(c, this._apply(this._read(c), p, v, "update"));
         },
-
-        async pushPath(code, path, val) {
-          const key = uid("m");
-          const payload = { ...val, id: val.id || key };
-          await this.setPath(code, `${path}/${key}`, payload);
-          return key;
+        async pushPath(c, p, v) {
+          const k = uid("m");
+          await this.setPath(c, `${p}/${k}`, { ...v, id: v.id || k });
+          return k;
         },
-
-        async removePath(code, path) {
-          if (this.mode === "firebase") {
-            return this.fbDb.ref(`rooms/${code}/${path}`).remove();
-          }
-          const next = this._applyLocalPath(
-            this._readLocal(code),
-            path,
-            null,
-            "remove",
-          );
-          this._writeLocal(code, next);
+        async removePath(c, p) {
+          return this.mode === "firebase"
+            ? this.fbDb.ref(`rooms/${c}/${p}`).remove()
+            : this._write(c, this._apply(this._read(c), p, null, "remove"));
         },
       };
 
-      /* ===== 本機戰績與積分保存 ===== */
+      /* ===== 戰績保存與 CSV 匯出 ===== */
       function loadStoreData() {
         try {
           const d = JSON.parse(
             localStorage.getItem(STORAGE_KEY_DATA) || "null",
           );
-          if (d && Array.isArray(d.matches)) return d;
+          if (Array.isArray(d?.matches)) return d;
         } catch (_) {}
         return { matches: [] };
       }
@@ -2115,17 +2641,16 @@
       }
       function computeLeaderboard(data) {
         const map = {};
-        for (const m of data.matches) {
-          for (const p of m.players || []) {
-            const key = (p.name || "").trim();
-            if (!key) continue;
-            if (!map[key])
-              map[key] = { name: key, games: 0, wins: 0, points: 0 };
-            map[key].games += 1;
-            if (p.won) map[key].wins += 1;
-            map[key].points += Number(p.points || 0);
-          }
-        }
+        data.matches.forEach((m) =>
+          (m.players || []).forEach((p) => {
+            const k = (p.name || "").trim();
+            if (!k) return;
+            if (!map[k]) map[k] = { name: k, games: 0, wins: 0, points: 0 };
+            map[k].games++;
+            if (p.won) map[k].wins++;
+            map[k].points += Number(p.points || 0);
+          }),
+        );
         return Object.values(map).sort(
           (a, b) =>
             b.points - a.points ||
@@ -2133,17 +2658,18 @@
             a.name.localeCompare(b.name, "zh-Hant"),
         );
       }
-      function csvCell(v) {
-        let s = String(v ?? "");
-        if (/^[=+@]/.test(s)) s = "'" + s;
-        return `"${s.replace(/"/g, '""')}"`;
-      }
       function downloadCsv(filename, rows) {
-        const content =
-          "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
-        const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
+        const csvCell = (v) => {
+          let s = String(v ?? "");
+          if (/^[=+@]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        const blob = new Blob(
+          ["\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n")],
+          { type: "text/csv;charset=utf-8;" },
+        );
+        const url = URL.createObjectURL(blob),
+          a = document.createElement("a");
         a.href = url;
         a.download = filename;
         document.body.appendChild(a);
@@ -2153,10 +2679,8 @@
         toast(`已匯出 ${filename}`);
       }
 
-      /* ===== Session 保存（本機測試用 sessionStorage 方便同機多分頁） ===== */
-      function getSessionStore() {
-        return DB.mode === "firebase" ? localStorage : sessionStorage;
-      }
+      const getSessionStore = () =>
+        DB.mode === "firebase" ? localStorage : sessionStorage;
       function saveSession(s) {
         session = s;
         if (s)
@@ -2180,10 +2704,8 @@
       }
 
       /* ===== 建立／加入／離開房間 ===== */
-      function randomRoomCode() {
-        return String(Math.floor(1000 + Math.random() * 9000));
-      }
-
+      const randomRoomCode = () =>
+        String(Math.floor(1000 + Math.random() * 9000));
       function createInitialRoom(hostId, hostName) {
         return {
           meta: {
@@ -2234,19 +2756,17 @@
         try {
           const exists = await DB.getRoom(code);
           if (exists && $("input-host-code").value.trim()) {
-            if (!confirm(`房號 ${code} 已存在，是否覆蓋並建立新房間？`)) return;
-          } else if (exists) {
-            code = randomRoomCode();
-          }
+            if (!confirm(`房號 ${code} 已存在，是否覆蓋？`)) return;
+          } else if (exists) code = randomRoomCode();
           const hostId = uid("host");
           await DB.setPath(code, "", createInitialRoom(hostId, name));
           saveSession({ roomCode: code, playerId: hostId, name, isHost: true });
+          lastInlineQrUrl = "";
           enterRoom();
-          toast(`房間 ${code} 已建立！`);
+          toast(`房間 ${code} 已建立，請讓玩家掃描 QR Code 加入！`);
           playTone("signal");
         } catch (e) {
-          console.error(e);
-          toast("建立房間失敗，請檢查 Firebase databaseURL 與讀寫規則");
+          toast("建立房間失敗，請檢查 Firebase 設定與讀寫規則");
         }
       }
 
@@ -2254,27 +2774,26 @@
         const name = $("input-name").value.trim();
         const code = $("input-join-code").value.trim().replace(/\D/g, "");
         if (!name) return toast("請先輸入你的姓名");
-        if (code.length !== 4) return toast("請輸入主持人提供的 4 位數房號");
+        if (code.length !== 4) return toast("請輸入 4 位數房號");
         try {
           const r = await DB.getRoom(code);
-          if (!r || !r.meta)
-            return toast(`找不到房號 ${code}，請確認房號是否正確`);
+          if (!r || !r.meta) return toast(`找不到房號 ${code}`);
           const players = getPlayersSorted(r);
           if (players.length >= MAX_PLAYERS)
             return toast(`房間已滿（上限 ${MAX_PLAYERS} 位玩家）`);
-          if (r.state?.started) {
-            if (!confirm("這場遊戲已經開始，仍要以旁觀／補位身分加入嗎？"))
-              return;
-          }
-          // 重名自動加尾碼避免混淆
+          if (
+            r.state?.started &&
+            !confirm("遊戲已經開始，仍要以旁觀／補位身分加入嗎？")
+          )
+            return;
           let finalName = name;
           if (players.some((p) => p.name === finalName)) {
-            let idx = 2;
-            while (players.some((p) => p.name === `${name}(${idx})`)) idx++;
-            finalName = `${name}(${idx})`;
+            let i = 2;
+            while (players.some((p) => p.name === `${name}(${i})`)) i++;
+            finalName = `${name}(${i})`;
           }
-          const pid = uid("p");
-          const maxSeat = players.reduce((m, p) => Math.max(m, p.seat || 0), 0);
+          const pid = uid("p"),
+            maxSeat = players.reduce((m, p) => Math.max(m, p.seat || 0), 0);
           await DB.updatePath(code, `players/${pid}`, {
             id: pid,
             name: finalName,
@@ -2299,7 +2818,6 @@
           toast(`已加入房號 ${code}！`);
           playTone("chime");
         } catch (e) {
-          console.error(e);
           toast("加入房間失敗，請確認網路與 Firebase 設定");
         }
       }
@@ -2310,18 +2828,18 @@
         $("topbar").classList.remove("hidden");
         $("view-host").classList.toggle("hidden", !session.isHost);
         $("view-player").classList.toggle("hidden", session.isHost);
-
+        $("btn-open-qr").classList.toggle("hidden", !session.isHost);
         knownSignalIds = new Set();
         knownWolfMsgIds = new Set();
         knownRepliedKeys = new Set();
         initialSnapshotDone = false;
         prevAliveOptionsKey = "";
         prevVoteKey = "";
-
+        lastInlineQrUrl = "";
         if (unsubRoom) unsubRoom();
         unsubRoom = DB.subscribe(session.roomCode, (data) => {
           if (!data) {
-            toast("房間已關閉或不存在");
+            toast("房間已關閉");
             leaveRoom();
             return;
           }
@@ -2336,54 +2854,51 @@
         }
         saveSession(null);
         roomData = null;
+        lastInlineQrUrl = "";
+        $("modal-qr").classList.add("hidden");
         $("topbar").classList.add("hidden");
+        $("btn-open-qr").classList.add("hidden");
         $("view-host").classList.add("hidden");
         $("view-player").classList.add("hidden");
         $("screen-lobby").classList.remove("hidden");
         $("lobby-history-count").textContent = loadStoreData().matches.length;
       }
 
-      /* ===== 監聽房間更新與音效偵測 ===== */
       function handleRoomSnapshot(data) {
         roomData = data;
-
-        // 若玩家被踢出，退回大廳
-        if (
-          !session.isHost &&
-          (!data.players || !data.players[session.playerId])
-        ) {
+        if (!session.isHost && !data.players?.[session.playerId]) {
           toast("你已被主持人移出房間");
           leaveRoom();
           return;
         }
-
-        // 偵測新暗號／新狼聊／新回覆並播放提示音
-        const sigs = objValues(data.signals);
-        const msgs = objValues(data.wolfChat);
+        const sigs = objValues(data.signals),
+          msgs = objValues(data.wolfChat);
         if (initialSnapshotDone) {
           if (session.isHost) {
-            const newSig = sigs.some(
-              (s) => s.status === "pending" && !knownSignalIds.has(s.id),
-            );
-            const newWolf = msgs.some(
-              (m) => !m.isHost && !knownWolfMsgIds.has(m.id),
-            );
-            if (newSig || newWolf) playTone("signal");
+            if (
+              sigs.some(
+                (s) => s.status === "pending" && !knownSignalIds.has(s.id),
+              ) ||
+              msgs.some((m) => !m.isHost && !knownWolfMsgIds.has(m.id))
+            )
+              playTone("signal");
           } else {
             const me = data.players[session.playerId];
-            const newReply = sigs.some(
-              (s) =>
-                s.senderId === session.playerId &&
-                s.status === "replied" &&
-                !knownRepliedKeys.has(`${s.id}_${s.replyTs}`),
-            );
-            const newWolfOther =
-              me?.role === "werewolf" &&
-              msgs.some(
-                (m) =>
-                  m.senderId !== session.playerId && !knownWolfMsgIds.has(m.id),
-              );
-            if (newReply || newWolfOther) playTone("reply");
+            if (
+              sigs.some(
+                (s) =>
+                  s.senderId === session.playerId &&
+                  s.status === "replied" &&
+                  !knownRepliedKeys.has(`${s.id}_${s.replyTs}`),
+              ) ||
+              (me?.role === "werewolf" &&
+                msgs.some(
+                  (m) =>
+                    m.senderId !== session.playerId &&
+                    !knownWolfMsgIds.has(m.id),
+                ))
+            )
+              playTone("reply");
           }
         }
         sigs.forEach((s) => {
@@ -2400,55 +2915,40 @@
       }
 
       function renderTopbar() {
-        const st = roomData.state || {};
-        const phaseObj = getPhaseObj(st.phase);
+        const st = roomData.state || {},
+          phaseObj = getPhaseObj(st.phase);
         $("top-room-badge").textContent = `房號 ${session.roomCode}`;
-        if (session.isHost) {
-          $("top-me-badge").textContent = `👑 主持人：${session.name}`;
-        } else {
-          const me = roomData.players?.[session.playerId];
-          $("top-me-badge").textContent = me
-            ? `${me.seat}號 ${me.name}`
+        $("top-me-badge").textContent = session.isHost
+          ? `👑 主持人：${session.name}`
+          : roomData.players?.[session.playerId]
+            ? `${roomData.players[session.playerId].seat}號 ${roomData.players[session.playerId].name}`
             : session.name;
-        }
-        const roundLabel =
-          st.round > 0
-            ? `第 ${st.round} ${phaseObj.isNight ? "夜" : "天"}｜`
-            : "";
-        $("top-phase-badge").textContent = `${roundLabel}${phaseObj.name}`;
+        $("top-phase-badge").textContent =
+          `${st.round > 0 ? `第 ${st.round} ${phaseObj.isNight ? "夜" : "天"}｜` : ""}${phaseObj.name}`;
         $("top-phase-badge").className =
           `badge ${phaseObj.isNight ? "badge-violet" : "badge-gold"}`;
       }
 
-      /* ===== 倒數計時更新迴圈（不重繪整頁，避免打字中斷） ===== */
       setInterval(() => {
         if (!roomData || !session) return;
         const st = roomData.state || {};
         let rem = Number(st.timerRemaining ?? st.timerDuration ?? 60);
-        if (st.timerRunning && st.timerEndAt) {
+        if (st.timerRunning && st.timerEndAt)
           rem = (st.timerEndAt - DB.getNow()) / 1000;
-        }
-        const secInt = Math.max(0, Math.ceil(rem));
-        const text = fmtTime(rem);
-        const urgent = st.timerRunning && secInt <= 10 && secInt > 0;
-        const tTop = $("top-timer");
-        const tHost = $("host-timer-display");
-        if (tTop) {
-          tTop.textContent = text;
-          tTop.classList.toggle("urgent", urgent);
-        }
-        if (tHost) {
-          tHost.textContent = text;
-          tHost.classList.toggle("urgent", urgent);
-        }
-
-        if (st.timerRunning && secInt !== lastBeepSec) {
-          lastBeepSec = secInt;
-          const sig = `${st.timerEndAt}_${secInt}`;
+        const sec = Math.max(0, Math.ceil(rem)),
+          text = fmtTime(rem),
+          urgent = st.timerRunning && sec <= 10 && sec > 0;
+        $("top-timer").textContent = text;
+        $("top-timer").classList.toggle("urgent", urgent);
+        $("host-timer-display").textContent = text;
+        $("host-timer-display").classList.toggle("urgent", urgent);
+        if (st.timerRunning && sec !== lastBeepSec) {
+          lastBeepSec = sec;
+          const sig = `${st.timerEndAt}_${sec}`;
           if (sig !== lastTickSig) {
             lastTickSig = sig;
-            if (secInt === 10 || (secInt <= 3 && secInt > 0)) playTone("tick");
-            else if (secInt === 0) {
+            if (sec === 10 || (sec <= 3 && sec > 0)) playTone("tick");
+            else if (sec === 0) {
               playTone("end");
               if (session.isHost) {
                 DB.updatePath(session.roomCode, "state", {
@@ -2461,156 +2961,115 @@
             }
           }
         }
-        if (session.isHost) {
+        if (session.isHost)
           $("btn-timer-toggle").textContent = st.timerRunning ? "暫停" : "開始";
-        }
       }, 250);
 
       /* ===== 主持人渲染 ===== */
       function renderHost() {
-        const st = roomData.state || {};
-        const players = getPlayersSorted(roomData);
-        const phaseObj = getPhaseObj(st.phase);
-
-        // 頂部控場條
-        const roundLabel =
-          st.round > 0
-            ? `第 ${st.round} ${phaseObj.isNight ? "夜" : "天"}・`
-            : "";
-        $("host-round-badge").textContent = `${roundLabel}${phaseObj.name}`;
+        const st = roomData.state || {},
+          players = getPlayersSorted(roomData),
+          phaseObj = getPhaseObj(st.phase);
+        $("host-round-badge").textContent =
+          `${st.round > 0 ? `第 ${st.round} ${phaseObj.isNight ? "夜" : "天"}・` : ""}${phaseObj.name}`;
         $("host-player-count").textContent =
           `玩家 ${players.length} / ${MAX_PLAYERS} 人`;
-        $("host-phase-select").value = st.phase || "LOBBY";
+        syncPhaseSelectOptions();
         $("host-script-text").textContent = `「${phaseObj.script}」`;
         $("host-tip-text").innerHTML =
           `<strong>主持提醒：</strong>${esc(phaseObj.tip)}`;
 
-        // 自動偵測勝負提示
-        const winHint = detectWinnerHint(players, st);
+        const alive = players.filter((p) => p.alive),
+          wCount = alive.filter((p) => p.role === "werewolf").length;
         const hintEl = $("host-win-hint");
-        if (winHint) {
-          hintEl.textContent = winHint.text;
-          hintEl.className = `badge ${winHint.kind === "good" ? "badge-green" : "badge-red"}`;
-          hintEl.classList.remove("hidden");
-        } else {
-          hintEl.classList.add("hidden");
-        }
+        if (
+          st.started &&
+          st.phase !== "LOBBY" &&
+          st.phase !== "GAME_OVER" &&
+          players.some((p) => p.role === "werewolf")
+        ) {
+          if (wCount === 0) {
+            hintEl.textContent = "💡 偵測到狼人全滅（好人勝）";
+            hintEl.className = "badge badge-green";
+            hintEl.classList.remove("hidden");
+          } else if (wCount >= alive.length - wCount) {
+            hintEl.textContent = "💡 偵測到狼人數 ≥ 好人（狼人勝）";
+            hintEl.className = "badge badge-red";
+            hintEl.classList.remove("hidden");
+          } else hintEl.classList.add("hidden");
+        } else hintEl.classList.add("hidden");
 
-        // 分頁紅點（未回覆暗號數）
-        const pendingCount = objValues(roomData.signals).filter(
+        const pending = objValues(roomData.signals).filter(
           (s) => s.status === "pending",
         ).length;
-        const badge = $("inbox-badge");
-        badge.textContent = pendingCount;
-        badge.classList.toggle("hidden", pendingCount === 0);
+        $("inbox-badge").textContent = pending;
+        $("inbox-badge").classList.toggle("hidden", pending === 0);
 
-        // 1. 總覽與角色配置
+        renderHostQrInline(st);
         renderHostOverview(players, st);
-        // 2. 暗號收件匣與狼聊監看
         renderHostInbox(players, st);
-        // 3. 即時投票
         renderHostVote(players, st);
-        // 4. 計分與紀錄
         renderHostScore(players, st);
-      }
-
-      function detectWinnerHint(players, st) {
-        if (!st.started || st.phase === "LOBBY" || st.phase === "GAME_OVER")
-          return null;
-        const alive = players.filter((p) => p.alive);
-        const wolves = alive.filter((p) => p.role === "werewolf").length;
-        const goods = alive.length - wolves;
-        if (players.some((p) => p.role === "werewolf") && wolves === 0) {
-          return { kind: "good", text: "💡 偵測到狼人全滅（好人陣營獲勝）" };
-        }
-        if (wolves > 0 && wolves >= goods) {
-          return {
-            kind: "wolf",
-            text: "💡 偵測到狼人數 ≥ 好人（狼人陣營獲勝）",
-          };
-        }
-        return null;
       }
 
       function renderHostOverview(players, st) {
         $("host-config-card").classList.toggle("hidden", st.started);
-        const cfg = roomData.config || PRESETS[6];
-        const totalCfg = ROLE_ORDER.reduce(
-          (sum, k) => sum + Number(cfg[k] || 0),
-          0,
-        );
+        const cfg = roomData.config || PRESETS[6],
+          totalCfg = ROLE_ORDER.reduce((s, k) => s + Number(cfg[k] || 0), 0);
         $("cfg-total-badge").textContent =
           `角色 ${totalCfg} / 玩家 ${players.length}`;
         $("cfg-total-badge").className =
           `badge ${totalCfg === players.length && players.length > 0 ? "badge-green" : "badge-gold"}`;
-
         $("role-cfg-grid").innerHTML = ROLE_ORDER.map((k) => {
           const r = ROLES[k];
-          return `<div class="role-cfg-item">
-          <span>${r.emoji} <strong>${r.name}</strong></span>
-          <span class="stepper">
-            <button type="button" onclick="adjustRole('${k}', -1)">−</button>
-            <span>${cfg[k] || 0}</span>
-            <button type="button" onclick="adjustRole('${k}', 1)">＋</button>
-          </span>
-        </div>`;
+          return `<div class="role-cfg-item"><span>${r.emoji} <strong>${r.name}</strong></span><span class="stepper"><button type="button" onclick="adjustRole('${k}', -1)">−</button><span>${cfg[k] || 0}</span><button type="button" onclick="adjustRole('${k}', 1)">＋</button></span></div>`;
         }).join("");
 
-        // 昨夜結算卡
         const showResolve =
           st.started &&
           ["NIGHT_WITCH", "NIGHT_SEER", "DAY_ANNOUNCE"].includes(st.phase);
         $("host-night-resolve-card").classList.toggle("hidden", !showResolve);
         if (showResolve) {
-          const night = roomData.night || {};
+          const night = roomData.night || {},
+            pById = Object.fromEntries(players.map((p) => [p.id, p])),
+            lines = [];
           $("night-status-pill").textContent = `第 ${st.round} 夜`;
-          const lines = [];
-          const pById = Object.fromEntries(players.map((p) => [p.id, p]));
-          if (night.wolfTargetId && pById[night.wolfTargetId]) {
-            lines.push(
-              `🐺 狼人刀口：<strong>${pById[night.wolfTargetId].seat}號 ${esc(pById[night.wolfTargetId].name)}</strong>`,
-            );
-          } else lines.push(`🐺 狼人刀口：尚未指定`);
-          if (night.witchSavedId && pById[night.witchSavedId]) {
+          lines.push(
+            night.wolfTargetId && pById[night.wolfTargetId]
+              ? `🐺 狼人刀口：<strong>${pById[night.wolfTargetId].seat}號 ${esc(pById[night.wolfTargetId].name)}</strong>`
+              : "🐺 狼人刀口：尚未指定",
+          );
+          if (night.witchSavedId && pById[night.witchSavedId])
             lines.push(
               `💚 女巫解藥：救 <strong>${pById[night.witchSavedId].seat}號 ${esc(pById[night.witchSavedId].name)}</strong>`,
             );
-          }
-          if (night.witchPoisonId && pById[night.witchPoisonId]) {
+          if (night.witchPoisonId && pById[night.witchPoisonId])
             lines.push(
               `☠️ 女巫毒藥：毒 <strong>${pById[night.witchPoisonId].seat}號 ${esc(pById[night.witchPoisonId].name)}</strong>`,
             );
-          }
-          if (night.guardTargetId && pById[night.guardTargetId]) {
+          if (night.guardTargetId && pById[night.guardTargetId])
             lines.push(
               `🛡️ 守衛守護：<strong>${pById[night.guardTargetId].seat}號 ${esc(pById[night.guardTargetId].name)}</strong>`,
             );
-          }
           const deaths = computeNightDeaths(players, night);
-          if (deaths.length) {
-            lines.push(
-              `<span style="color:var(--red);">預估倒牌：${deaths.map((d) => `${d.player.seat}號 ${esc(d.player.name)}（${d.reasonText}${d.milkBreak ? "・同守同救奶穿" : ""}）`).join("、")}</span>`,
-            );
-          } else {
-            lines.push(
-              `<span style="color:var(--green);">預估結果：平安夜（無人倒牌）</span>`,
-            );
-          }
+          lines.push(
+            deaths.length
+              ? `<span style="color:var(--red);">預估倒牌：${deaths.map((d) => `${d.player.seat}號 ${esc(d.player.name)}（${d.reasonText}${d.milkBreak ? "・同守同救" : ""}）`).join("、")}</span>`
+              : `<span style="color:var(--green);">預估結果：平安夜</span>`,
+          );
           $("night-resolve-preview").innerHTML = lines.join("<br/>");
         }
 
-        // 玩家存活標記面板
-        const aliveCount = players.filter((p) => p.alive).length;
-        const aliveWolves = players.filter(
-          (p) => p.alive && p.role === "werewolf",
-        ).length;
+        const aliveCount = players.filter((p) => p.alive).length,
+          aliveWolves = players.filter(
+            (p) => p.alive && p.role === "werewolf",
+          ).length;
         $("host-alive-summary").textContent = st.started
           ? `存活 ${aliveCount}/${players.length} 人（狼人 ${aliveWolves}）`
           : "";
-
         if (!players.length) {
           $("host-players-grid").innerHTML =
-            `<p class="muted">目前尚無玩家加入，請把房號 <strong>${esc(session.roomCode)}</strong> 或邀請連結傳給大家！</p>`;
+            `<p class="muted">目前尚無玩家加入，請讓大家掃描 QR Code 或輸入房號 <strong>${esc(session.roomCode)}</strong>！</p>`;
           return;
         }
 
@@ -2626,137 +3085,97 @@
           voted: "投票放逐",
           hunter: "獵人帶走",
         };
-
         $("host-players-grid").innerHTML = players
           .map((p) => {
-            const role = p.role ? ROLES[p.role] : null;
+            const r = p.role ? ROLES[p.role] : null;
             const cls = [
               "p-card",
               p.alive ? "" : "dead",
               p.role === "werewolf"
                 ? "is-wolf"
-                : role && role.faction === "good" && p.role !== "villager"
+                : r && r.faction === "good" && p.role !== "villager"
                   ? "is-god"
                   : "",
             ].join(" ");
             const potionRow =
               p.role === "witch"
-                ? `
-          <div class="row">
-            <button class="btn-sm ${p.potionHeal ? "btn-green" : "btn-ghost"}" type="button" onclick="togglePotion('${p.id}','heal')">解藥：${p.potionHeal ? "有" : "無"}</button>
-            <button class="btn-sm ${p.potionPoison ? "btn-red" : "btn-ghost"}" type="button" onclick="togglePotion('${p.id}','poison')">毒藥：${p.potionPoison ? "有" : "無"}</button>
-          </div>`
+                ? `<div class="row"><button class="btn-sm ${p.potionHeal ? "btn-green" : "btn-ghost"}" type="button" onclick="togglePotion('${p.id}','heal')">解藥：${p.potionHeal ? "有" : "無"}</button><button class="btn-sm ${p.potionPoison ? "btn-red" : "btn-ghost"}" type="button" onclick="togglePotion('${p.id}','poison')">毒藥：${p.potionPoison ? "有" : "無"}</button></div>`
                 : "";
             return `<div class="${cls}">
-          <div class="p-head">
-            <div class="row" style="gap:6px;">
-              <span class="seat-num">${p.seat}</span>
-              <strong>${esc(p.name)}</strong>
-            </div>
-            ${role ? `<span class="badge ${role.badge}">${role.emoji} ${role.name}</span>` : `<span class="badge badge-gray">待發牌</span>`}
-          </div>
-          <div class="row" style="gap:5px;">
-            <span class="badge ${p.alive ? "badge-green" : "badge-gray"}">${p.alive ? "存活" : `已出局${p.deathReason ? "・" + (deathMap[p.deathReason] || p.deathReason) : ""}`}</span>
-            ${p.nightMark ? markMap[p.nightMark] || "" : ""}
-          </div>
+          <div class="p-head"><div class="row" style="gap:6px;"><span class="seat-num">${p.seat}</span><strong>${esc(p.name)}</strong></div>${r ? `<span class="badge ${r.badge}">${r.emoji} ${r.name}</span>` : `<span class="badge badge-gray">待發牌</span>`}</div>
+          <div class="row" style="gap:5px;"><span class="badge ${p.alive ? "badge-green" : "badge-gray"}">${p.alive ? "存活" : `已出局${p.deathReason ? "・" + (deathMap[p.deathReason] || p.deathReason) : ""}`}</span>${p.nightMark ? markMap[p.nightMark] || "" : ""}</div>
           ${potionRow}
-          <div class="row" style="gap:4px;">
-            ${
-              st.started
-                ? `
-              <button class="btn-sm ${p.alive ? "btn-red" : "btn-green"}" type="button" onclick="toggleAlive('${p.id}')">${p.alive ? "標記出局" : "復活"}</button>
-              <button class="btn-sm btn-ghost" type="button" onclick="setNightMark('${p.id}','killed')">刀口</button>
-              <button class="btn-sm btn-ghost" type="button" onclick="setNightMark('${p.id}','poisoned')">毒</button>
-              <button class="btn-sm btn-ghost" type="button" onclick="setNightMark('${p.id}','guarded')">守</button>
-            `
-                : `
-              <button class="btn-sm btn-red" type="button" onclick="kickPlayer('${p.id}')">移出房間</button>
-            `
-            }
-          </div>
+          <div class="row" style="gap:4px;">${st.started ? `<button class="btn-sm ${p.alive ? "btn-red" : "btn-green"}" type="button" onclick="toggleAlive('${p.id}')">${p.alive ? "標記出局" : "復活"}</button><button class="btn-sm btn-ghost" type="button" onclick="setNightMark('${p.id}','killed')">刀口</button><button class="btn-sm btn-ghost" type="button" onclick="setNightMark('${p.id}','poisoned')">毒</button><button class="btn-sm btn-ghost" type="button" onclick="setNightMark('${p.id}','guarded')">守</button>` : `<button class="btn-sm btn-red" type="button" onclick="kickPlayer('${p.id}')">移出房間</button>`}</div>
         </div>`;
           })
           .join("");
       }
 
       function computeNightDeaths(players, night) {
-        const pById = Object.fromEntries(players.map((p) => [p.id, p]));
-        const out = [];
+        const pById = Object.fromEntries(players.map((p) => [p.id, p])),
+          out = [];
         const add = (id, reason, reasonText, milkBreak = false) => {
-          if (!id || !pById[id] || !pById[id].alive) return;
-          if (out.some((x) => x.player.id === id)) return;
-          out.push({ player: pById[id], reason, reasonText, milkBreak });
+          if (id && pById[id]?.alive && !out.some((x) => x.player.id === id))
+            out.push({ player: pById[id], reason, reasonText, milkBreak });
         };
         if (night.wolfTargetId) {
-          const saved = night.witchSavedId === night.wolfTargetId;
-          const guarded = night.guardTargetId === night.wolfTargetId;
-          if (saved && guarded) add(night.wolfTargetId, "killed", "被刀", true);
-          else if (!saved && !guarded)
-            add(night.wolfTargetId, "killed", "被刀", false);
+          const s = night.witchSavedId === night.wolfTargetId,
+            g = night.guardTargetId === night.wolfTargetId;
+          if (s && g) add(night.wolfTargetId, "killed", "被刀", true);
+          else if (!s && !g) add(night.wolfTargetId, "killed", "被刀", false);
         }
-        if (night.witchPoisonId) {
+        if (night.witchPoisonId)
           add(night.witchPoisonId, "poisoned", "被毒", false);
-        }
         return out;
       }
 
       function renderHostInbox(players, st) {
-        const night = roomData.night || {};
-        const witch = players.find((p) => p.role === "witch");
-        const sel = $("host-witch-target-select");
+        const night = roomData.night || {},
+          witch = players.find((p) => p.role === "witch"),
+          sel = $("host-witch-target-select");
         const optKey = players
           .filter((p) => p.alive)
           .map((p) => `${p.id}:${p.seat}:${p.name}`)
           .join("|");
         if (optKey !== prevAliveOptionsKey) {
           prevAliveOptionsKey = optKey;
-          const aliveOpts = players
+          const html = players
             .filter((p) => p.alive)
             .map(
               (p) =>
                 `<option value="${p.id}">${p.seat}號 ${esc(p.name)}</option>`,
             )
             .join("");
-          sel.innerHTML =
-            aliveOpts || `<option value="">（無存活玩家）</option>`;
-          if ($("player-witch-poison-target"))
-            $("player-witch-poison-target").innerHTML = aliveOpts || "";
-          if ($("player-seer-target"))
-            $("player-seer-target").innerHTML = aliveOpts || "";
-          if ($("player-guard-target"))
-            $("player-guard-target").innerHTML = aliveOpts || "";
-          if ($("player-wolf-target-select"))
-            $("player-wolf-target-select").innerHTML = aliveOpts || "";
+          sel.innerHTML = html || `<option value="">（無存活玩家）</option>`;
+          $("player-witch-poison-target").innerHTML = html;
+          $("player-seer-target").innerHTML = html;
+          $("player-guard-target").innerHTML = html;
+          $("player-wolf-target-select").innerHTML = html;
         }
         if (
           night.wolfTargetId &&
           [...sel.options].some((o) => o.value === night.wolfTargetId) &&
           !sel._userTouched
-        ) {
+        )
           sel.value = night.wolfTargetId;
-        }
-
-        if (witch) {
-          $("host-witch-potion-badge").textContent =
-            `解藥:${witch.potionHeal ? "有" : "已用"} / 毒藥:${witch.potionPoison ? "有" : "已用"}`;
-          $("host-witch-potion-badge").className =
-            `badge ${witch.potionHeal ? "badge-green" : "badge-red"}`;
-        } else {
-          $("host-witch-potion-badge").textContent = "本局無女巫";
-          $("host-witch-potion-badge").className = "badge badge-gray";
-        }
+        $("host-witch-potion-badge").textContent = witch
+          ? `解藥:${witch.potionHeal ? "有" : "已用"} / 毒藥:${witch.potionPoison ? "有" : "已用"}`
+          : "本局無女巫";
+        $("host-witch-potion-badge").className =
+          `badge ${witch ? (witch.potionHeal ? "badge-green" : "badge-red") : "badge-gray"}`;
         $("host-witch-notified-msg").textContent = night.witchNotified
           ? `已通知女巫：${night.witchNoticeText}`
           : "尚未通知女巫今晚刀口";
 
-        // 暗號清單
-        let sigs = objValues(roomData.signals).sort((a, b) => {
-          if (a.status !== b.status) return a.status === "pending" ? -1 : 1;
-          return (b.ts || 0) - (a.ts || 0);
-        });
+        let sigs = objValues(roomData.signals).sort((a, b) =>
+          a.status !== b.status
+            ? a.status === "pending"
+              ? -1
+              : 1
+            : (b.ts || 0) - (a.ts || 0),
+        );
         if (filterSignalCurrentRound)
           sigs = sigs.filter((s) => s.round === st.round);
-
         if (!sigs.length) {
           $("host-inbox-list").innerHTML =
             `<p class="muted">目前尚未收到任何查驗、用藥或守護暗號。</p>`;
@@ -2764,68 +3183,52 @@
           const pById = Object.fromEntries(players.map((p) => [p.id, p]));
           $("host-inbox-list").innerHTML = sigs
             .map((s) => {
-              const isPending = s.status === "pending";
-              const target = pById[s.targetId];
-              const cls = `sig-card role-${s.role} ${isPending ? "pending" : ""}`;
-              let headerTag =
+              const pend = s.status === "pending",
+                target = pById[s.targetId];
+              const tag =
                 s.role === "seer"
                   ? "🔮 預言家"
                   : s.role === "witch"
                     ? "🧪 女巫"
                     : "🛡️ 守衛";
-              let body = "";
-              let btns = "";
-
+              let body = "",
+                btns = "";
               if (s.role === "seer") {
-                const isWolf = target?.role === "werewolf";
+                const isW = target?.role === "werewolf";
                 body =
                   `想查驗：<strong>${esc(s.targetName)}</strong>` +
                   (target
-                    ? ` <span class="badge ${isWolf ? "badge-red" : "badge-green"}">系統核對：${isWolf ? "狼人" : "好人"}</span>`
+                    ? ` <span class="badge ${isW ? "badge-red" : "badge-green"}">核對：${isW ? "狼人" : "好人"}</span>`
                     : "");
-                if (isPending) {
-                  btns = `
-                <button class="btn-sm ${!isWolf ? "btn-green" : "btn-ghost"}" type="button" onclick="replySeer('${s.id}','good')">回傳：好人 👍</button>
-                <button class="btn-sm ${isWolf ? "btn-red" : "btn-ghost"}" type="button" onclick="replySeer('${s.id}','wolf')">回傳：狼人 🐺</button>`;
-                }
+                if (pend)
+                  btns = `<button class="btn-sm ${!isW ? "btn-green" : "btn-ghost"}" type="button" onclick="replySeer('${s.id}','good')">回傳：好人 👍</button><button class="btn-sm ${isW ? "btn-red" : "btn-ghost"}" type="button" onclick="replySeer('${s.id}','wolf')">回傳：狼人 🐺</button>`;
               } else if (s.role === "witch") {
-                const actMap = {
-                  heal: `💚 使用解藥救 <strong>${esc(s.targetName)}</strong>`,
-                  poison: `☠️ 使用毒藥毒殺 <strong>${esc(s.targetName)}</strong>`,
-                  skip: "✋ 今晚不使用藥水",
-                };
-                body = actMap[s.action] || esc(s.detail);
-                if (isPending) {
+                body =
+                  s.action === "heal"
+                    ? `💚 使用解藥救 <strong>${esc(s.targetName)}</strong>`
+                    : s.action === "poison"
+                      ? `☠️ 使用毒藥毒殺 <strong>${esc(s.targetName)}</strong>`
+                      : "✋ 今晚不使用藥水";
+                if (pend) {
                   if (s.action === "heal")
-                    btns = `<button class="btn-sm btn-green" type="button" onclick="replyWitch('${s.id}','heal')">確認救人並標記</button><button class="btn-sm btn-ghost" type="button" onclick="replyWitch('${s.id}','reject')">無法使用／婉拒</button>`;
+                    btns = `<button class="btn-sm btn-green" type="button" onclick="replyWitch('${s.id}','heal')">確認救人</button><button class="btn-sm btn-ghost" type="button" onclick="replyWitch('${s.id}','reject')">婉拒</button>`;
                   else if (s.action === "poison")
-                    btns = `<button class="btn-sm btn-red" type="button" onclick="replyWitch('${s.id}','poison')">確認毒殺並標記</button><button class="btn-sm btn-ghost" type="button" onclick="replyWitch('${s.id}','reject')">無法使用／婉拒</button>`;
+                    btns = `<button class="btn-sm btn-red" type="button" onclick="replyWitch('${s.id}','poison')">確認毒殺</button><button class="btn-sm btn-ghost" type="button" onclick="replyWitch('${s.id}','reject')">婉拒</button>`;
                   else
-                    btns = `<button class="btn-sm btn-gold" type="button" onclick="replyWitch('${s.id}','skip')">收到：今晚不用藥</button>`;
+                    btns = `<button class="btn-sm btn-gold" type="button" onclick="replyWitch('${s.id}','skip')">收到不用藥</button>`;
                 }
-              } else if (s.role === "guard") {
+              } else {
                 body =
                   s.action === "skip"
                     ? "今晚選擇<strong>空守</strong>"
                     : `選擇守護：<strong>${esc(s.targetName)}</strong>`;
-                if (isPending) {
-                  btns = `<button class="btn-sm btn-blue" type="button" onclick="replyGuard('${s.id}','confirm')">確認守護並標記</button><button class="btn-sm btn-ghost" type="button" onclick="replyGuard('${s.id}','reject')">不符合規則／退回</button>`;
-                }
+                if (pend)
+                  btns = `<button class="btn-sm btn-blue" type="button" onclick="replyGuard('${s.id}','confirm')">確認守護</button><button class="btn-sm btn-ghost" type="button" onclick="replyGuard('${s.id}','reject')">退回重選</button>`;
               }
-
-              return `<div class="${cls}">
-            <div class="row-between" style="margin-bottom:4px;">
-              <span><strong>${headerTag}</strong>｜${s.seat}號 ${esc(s.senderName)} <span class="small muted">（第${s.round}夜・${fmtClock(s.ts)}）</span></span>
-              <span class="badge ${isPending ? "badge-gold" : "badge-gray"}">${isPending ? "待回覆" : "已回覆"}</span>
-            </div>
-            <div style="margin-bottom:6px;">${body}</div>
-            ${isPending ? `<div class="row">${btns}</div>` : `<div class="small" style="color:var(--green);">↳ 已回傳：${esc(s.replyText)}</div>`}
-          </div>`;
+              return `<div class="sig-card role-${s.role} ${pend ? "pending" : ""}"><div class="row-between" style="margin-bottom:4px;"><span><strong>${tag}</strong>｜${s.seat}號 ${esc(s.senderName)} <span class="small muted">（第${s.round}夜・${fmtClock(s.ts)}）</span></span><span class="badge ${pend ? "badge-gold" : "badge-gray"}">${pend ? "待回覆" : "已回覆"}</span></div><div style="margin-bottom:6px;">${body}</div>${pend ? `<div class="row">${btns}</div>` : `<div class="small" style="color:var(--green);">↳ 已回傳：${esc(s.replyText)}</div>`}</div>`;
             })
             .join("");
         }
-
-        // 狼人密談監看
         $("host-wolf-target-badge").textContent = night.wolfTargetName
           ? `刀口：${night.wolfTargetName}`
           : "刀口：未定";
@@ -2837,88 +3240,26 @@
 
       function renderWolfMessages(el, msgs) {
         const sorted = msgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-        if (!sorted.length) {
-          el.innerHTML = `<div class="muted small">狼人秘密頻道尚無訊息。</div>`;
-          return;
-        }
-        el.innerHTML = sorted
-          .map((m) => {
-            const cls = m.isHost
-              ? "chat-msg from-host"
-              : m.kind === "target"
-                ? "chat-msg from-target"
-                : "chat-msg";
-            const sender = m.isHost
-              ? `👑 主持人（${esc(m.senderName)}）`
-              : `🐺 ${m.seat}號 ${esc(m.senderName)}`;
-            return `<div class="${cls}">
-          <div class="chat-meta"><span>${sender}</span><span>第${m.round}夜 ${fmtClock(m.ts)}</span></div>
-          <div>${esc(m.text)}</div>
-        </div>`;
-          })
-          .join("");
+        el.innerHTML = sorted.length
+          ? sorted
+              .map(
+                (m) =>
+                  `<div class="${m.isHost ? "chat-msg from-host" : m.kind === "target" ? "chat-msg from-target" : "chat-msg"}"><div class="chat-meta"><span>${m.isHost ? `👑 主持人（${esc(m.senderName)}）` : `🐺 ${m.seat}號 ${esc(m.senderName)}`}</span><span>第${m.round}夜 ${fmtClock(m.ts)}</span></div><div>${esc(m.text)}</div></div>`,
+              )
+              .join("")
+          : `<div class="muted small">狼人秘密頻道尚無訊息。</div>`;
         el.scrollTop = el.scrollHeight;
       }
 
-      function renderHostVote(players, st) {
-        const badge = $("host-vote-status-badge");
-        badge.textContent = st.voteOpen
-          ? "投票進行中"
-          : st.voteRevealed
-            ? "已公開結果"
-            : st.round > 0
-              ? "已截止／未開啟"
-              : "尚未開啟";
-        badge.className = `badge ${st.voteOpen ? "badge-green" : st.voteRevealed ? "badge-gold" : "badge-gray"}`;
-
-        const roundKey = String(st.round || 1);
-        const votes = roomData.votes?.[roundKey] || {};
-        const alive = players.filter((p) => p.alive);
-        const votedCount = Object.keys(votes).filter((pid) =>
-          alive.some((a) => a.id === pid),
-        ).length;
-        $("host-vote-progress").textContent =
-          `已投票：${votedCount} / 存活 ${alive.length} 人`;
-
-        const { ranked, votersByTarget, maxVotes } = tallyVotes(players, votes);
-        if (!Object.keys(votes).length) {
-          $("host-vote-results").innerHTML =
-            `<p class="muted">本輪尚無投票紀錄。</p>`;
-          return;
-        }
-        $("host-vote-results").innerHTML = ranked
-          .map((item) => {
-            const pct = alive.length
-              ? Math.round((item.count / alive.length) * 100)
-              : 0;
-            const isTop =
-              maxVotes > 0 && item.count === maxVotes && item.id !== "SKIP";
-            const voters = (votersByTarget[item.id] || [])
-              .map((v) => `${v.seat}號${esc(v.name)}`)
-              .join("、");
-            return `<div class="bar-wrap">
-          <div class="row-between">
-            <span><strong>${esc(item.label)}</strong>（${item.count} 票）${isTop ? `<span class="badge badge-red">最高票</span>` : ""}</span>
-            ${isTop ? `<button class="btn-sm btn-red" type="button" onclick="eliminateByVote('${item.id}')">標記淘汰（放逐）</button>` : ""}
-          </div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div>
-          <div class="small muted">投給他：${voters || "無"}</div>
-        </div>`;
-          })
-          .join("");
-      }
-
       function tallyVotes(players, votes) {
-        const pById = Object.fromEntries(players.map((p) => [p.id, p]));
-        const counts = {};
-        const votersByTarget = {};
-        for (const [voterId, targetId] of Object.entries(votes || {})) {
-          const voter = pById[voterId];
-          if (!voter) continue;
-          counts[targetId] = (counts[targetId] || 0) + 1;
-          if (!votersByTarget[targetId]) votersByTarget[targetId] = [];
-          votersByTarget[targetId].push(voter);
-        }
+        const pById = Object.fromEntries(players.map((p) => [p.id, p])),
+          counts = {},
+          voters = {};
+        Object.entries(votes || {}).forEach(([vid, tid]) => {
+          if (!pById[vid]) return;
+          counts[tid] = (counts[tid] || 0) + 1;
+          (voters[tid] ||= []).push(pById[vid]);
+        });
         const ranked = Object.entries(counts)
           .map(([id, count]) => ({
             id,
@@ -2931,10 +3272,44 @@
                   : "已離開玩家",
           }))
           .sort((a, b) => b.count - a.count);
-        const maxVotes = ranked
-          .filter((x) => x.id !== "SKIP")
-          .reduce((m, x) => Math.max(m, x.count), 0);
-        return { ranked, votersByTarget, maxVotes };
+        return {
+          ranked,
+          voters,
+          maxVotes: ranked
+            .filter((x) => x.id !== "SKIP")
+            .reduce((m, x) => Math.max(m, x.count), 0),
+        };
+      }
+
+      function renderHostVote(players, st) {
+        $("host-vote-status-badge").textContent = st.voteOpen
+          ? "投票進行中"
+          : st.voteRevealed
+            ? "已公開結果"
+            : "尚未開啟";
+        $("host-vote-status-badge").className =
+          `badge ${st.voteOpen ? "badge-green" : st.voteRevealed ? "badge-gold" : "badge-gray"}`;
+        const votes = roomData.votes?.[String(st.round || 1)] || {},
+          alive = players.filter((p) => p.alive);
+        $("host-vote-progress").textContent =
+          `已投票：${Object.keys(votes).filter((pid) => alive.some((a) => a.id === pid)).length} / 存活 ${alive.length} 人`;
+        const { ranked, voters, maxVotes } = tallyVotes(players, votes);
+        $("host-vote-results").innerHTML = Object.keys(votes).length
+          ? ranked
+              .map((it) => {
+                const isTop =
+                  maxVotes > 0 && it.count === maxVotes && it.id !== "SKIP";
+                return `<div class="bar-wrap"><div class="row-between"><span><strong>${esc(it.label)}</strong>（${it.count} 票）${isTop ? `<span class="badge badge-red">最高票</span>` : ""}</span>${isTop ? `<button class="btn-sm btn-red" type="button" onclick="eliminateByVote('${it.id}')">標記淘汰</button>` : ""}</div><div class="bar-bg"><div class="bar-fill" style="width:${alive.length ? Math.round((it.count / alive.length) * 100) : 0}%;"></div></div><div class="small muted">投給他：${(voters[it.id] || []).map((v) => `${v.seat}號${esc(v.name)}`).join("、") || "無"}</div></div>`;
+              })
+              .join("")
+          : `<p class="muted">本輪尚無投票紀錄。</p>`;
+      }
+
+      function renderLeaderboardInto(el, store) {
+        const board = computeLeaderboard(store);
+        el.innerHTML = board.length
+          ? `<table><thead><tr><th>名次</th><th>玩家姓名</th><th>場次</th><th>勝場</th><th>總分</th></tr></thead><tbody>${board.map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.name)}</strong></td><td>${r.games}</td><td>${r.wins}</td><td style="color:var(--gold); font-weight:800;">${r.points}</td></tr>`).join("")}</tbody></table>`
+          : `<p class="muted">尚無累計戰績。</p>`;
       }
 
       function renderHostScore(players, st) {
@@ -2942,61 +3317,32 @@
         $("host-score-status").textContent = scored
           ? "本局已計分存檔"
           : st.winner
-            ? `勝方：${st.winner === "good" ? "好人" : "狼人"}（待按套用）`
+            ? `勝方：${st.winner === "good" ? "好人" : "狼人"}`
             : "尚未判定勝負";
         $("host-score-status").className =
           `badge ${scored ? "badge-green" : st.winner ? "badge-gold" : "badge-gray"}`;
         $("btn-apply-score").disabled = !st.winner || scored;
-
         const store = loadStoreData();
         renderLeaderboardInto($("host-leaderboard-wrap"), store);
-        if (!store.matches.length) {
-          $("host-history-list").innerHTML =
-            `<p class="muted">尚無歷史對局紀錄。</p>`;
-        } else {
-          $("host-history-list").innerHTML = store.matches
-            .slice()
-            .reverse()
-            .map((m) => {
-              const pText = (m.players || [])
-                .map(
-                  (p) =>
-                    `${p.seat}號${esc(p.name)}(${esc(p.roleName)} ${p.alive ? "存活" : "出局"} +${p.points})`,
-                )
-                .join("、");
-              return `<div class="sig-card" style="border-left-color:${m.winner === "good" ? "var(--green)" : "var(--red)"};">
-            <div class="row-between">
-              <strong>${esc(m.date)}｜房號 ${esc(m.roomCode)}</strong>
-              <span class="badge ${m.winner === "good" ? "badge-green" : "badge-red"}">${m.winner === "good" ? "好人勝利" : "狼人勝利"}</span>
-            </div>
-            <div class="small muted" style="margin-top:4px;">共 ${m.players.length} 人・${m.rounds} 回合</div>
-            <div class="small" style="margin-top:4px; line-height:1.6;">${pText}</div>
-          </div>`;
-            })
-            .join("");
-        }
-      }
-
-      function renderLeaderboardInto(el, store) {
-        const board = computeLeaderboard(store);
-        if (!board.length) {
-          el.innerHTML = `<p class="muted">尚無累計戰績，結束一局並套用計分後就會出現排行！</p>`;
-          return;
-        }
-        el.innerHTML = `<table>
-        <thead><tr><th>名次</th><th>玩家姓名</th><th>場次</th><th>勝場</th><th>總分</th></tr></thead>
-        <tbody>${board.map((r, i) => `<tr><td>${i + 1}</td><td><strong>${esc(r.name)}</strong></td><td>${r.games}</td><td>${r.wins}</td><td style="color:var(--gold); font-weight:800;">${r.points}</td></tr>`).join("")}</tbody>
-      </table>`;
+        $("host-history-list").innerHTML = store.matches.length
+          ? store.matches
+              .slice()
+              .reverse()
+              .map(
+                (m) =>
+                  `<div class="sig-card" style="border-left-color:${m.winner === "good" ? "var(--green)" : "var(--red)"};"><div class="row-between"><strong>${esc(m.date)}｜房號 ${esc(m.roomCode)}</strong><span class="badge ${m.winner === "good" ? "badge-green" : "badge-red"}">${m.winner === "good" ? "好人勝利" : "狼人勝利"}</span></div><div class="small muted" style="margin-top:4px;">共 ${m.players.length} 人・${m.rounds} 回合</div><div class="small" style="margin-top:4px;">${m.players.map((p) => `${p.seat}號${esc(p.name)}(${esc(p.roleName)} ${p.alive ? "存活" : "出局"} +${p.points})`).join("、")}</div></div>`,
+              )
+              .join("")
+          : `<p class="muted">尚無歷史對局紀錄。</p>`;
       }
 
       /* ===== 玩家渲染 ===== */
       function renderPlayer() {
-        const st = roomData.state || {};
-        const players = getPlayersSorted(roomData);
-        const me = roomData.players?.[session.playerId];
+        const st = roomData.state || {},
+          players = getPlayersSorted(roomData),
+          me = roomData.players?.[session.playerId];
         if (!me) return;
         const phaseObj = getPhaseObj(st.phase);
-
         $("player-phase-title").textContent =
           `${phaseObj.isNight ? "🌙" : "☀️"} ${st.round > 0 ? `第${st.round}${phaseObj.isNight ? "夜" : "天"}｜` : ""}${phaseObj.name}`;
         $("player-phase-sub").textContent = phaseObj.isNight
@@ -3005,16 +3351,14 @@
         $("player-alive-badge").textContent = me.alive ? "存活中" : "已出局";
         $("player-alive-badge").className =
           `badge ${me.alive ? "badge-green" : "badge-gray"}`;
+        $("player-night-alert").classList.toggle(
+          "hidden",
+          !(st.phase === "DAY_ANNOUNCE" && st.lastNightSummary),
+        );
+        if (st.lastNightSummary)
+          $("player-night-alert").textContent =
+            `🌅 昨夜公布：${st.lastNightSummary}`;
 
-        const alertEl = $("player-night-alert");
-        if (st.phase === "DAY_ANNOUNCE" && st.lastNightSummary) {
-          alertEl.textContent = `🌅 昨夜公布：${st.lastNightSummary}`;
-          alertEl.classList.remove("hidden");
-        } else {
-          alertEl.classList.add("hidden");
-        }
-
-        // 身分牌翻面顯示
         const card = $("role-reveal-card");
         if (!me.role || !ROLES[me.role]) {
           card.className = "role-reveal-card hidden-face";
@@ -3036,24 +3380,25 @@
           $("player-role-emoji").textContent = r.emoji;
           $("player-role-name").textContent = r.name;
           $("player-role-desc").textContent = r.desc;
-          if (me.role === "werewolf") {
-            const mates = players.filter((p) => p.role === "werewolf");
-            $("player-role-extra").innerHTML =
-              `<span class="badge badge-red">狼隊友：${mates.map((m) => `${m.seat}號 ${esc(m.name)}${m.alive ? "" : "(已出局)"}`).join("、")}</span>`;
-          } else {
-            $("player-role-extra").innerHTML =
-              `<span class="badge ${r.badge}">${r.faction === "good" ? "好人陣營" : "狼人陣營"}</span>`;
-          }
+          $("player-role-extra").innerHTML =
+            me.role === "werewolf"
+              ? `<span class="badge badge-red">狼隊友：${players
+                  .filter((p) => p.role === "werewolf")
+                  .map(
+                    (m) =>
+                      `${m.seat}號 ${esc(m.name)}${m.alive ? "" : "(出局)"}`,
+                  )
+                  .join("、")}</span>`
+              : `<span class="badge ${r.badge}">${r.faction === "good" ? "好人陣營" : "狼人陣營"}</span>`;
         }
 
-        // 更新各下拉選單（只在玩家列表有變動時更新，避免打斷操作）
-        const aliveOptions = players.filter((p) => p.alive);
-        const optKey = aliveOptions
-          .map((p) => `${p.id}:${p.seat}:${p.name}`)
-          .join("|");
+        const aliveOpts = players.filter((p) => p.alive),
+          optKey = aliveOpts
+            .map((p) => `${p.id}:${p.seat}:${p.name}`)
+            .join("|");
         if (optKey !== prevAliveOptionsKey) {
           prevAliveOptionsKey = optKey;
-          const html = aliveOptions
+          const html = aliveOpts
             .map(
               (p) =>
                 `<option value="${p.id}">${p.seat}號 ${esc(p.name)}</option>`,
@@ -3065,17 +3410,18 @@
           $("player-guard-target").innerHTML = html;
         }
 
-        // 角色專屬面板
-        const showWolf = me.role === "werewolf" && st.started;
-        $("player-wolf-panel").classList.toggle("hidden", !showWolf);
-        if (showWolf) {
-          const mates = players.filter((p) => p.role === "werewolf");
+        $("player-wolf-panel").classList.toggle(
+          "hidden",
+          !(me.role === "werewolf" && st.started),
+        );
+        if (me.role === "werewolf" && st.started) {
           $("player-wolf-mates").innerHTML =
-            `狼隊友名單：` +
-            mates
+            "狼隊友：" +
+            players
+              .filter((p) => p.role === "werewolf")
               .map(
                 (m) =>
-                  `<span class="badge ${m.alive ? "badge-red" : "badge-gray"}">${m.seat}號 ${esc(m.name)}${m.id === me.id ? "(你)" : ""}${m.alive ? "" : "・出局"}</span>`,
+                  `<span class="badge ${m.alive ? "badge-red" : "badge-gray"}">${m.seat}號 ${esc(m.name)}${m.id === me.id ? "(你)" : ""}</span>`,
               )
               .join(" ");
           $("player-wolf-target-badge").textContent = roomData.night
@@ -3091,397 +3437,299 @@
         const mySigs = objValues(roomData.signals)
           .filter((s) => s.senderId === me.id)
           .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-
-        // 預言家面板
-        const showSeer = me.role === "seer" && st.started;
-        $("player-seer-panel").classList.toggle("hidden", !showSeer);
-        if (showSeer) {
-          const seerSigs = mySigs.filter((s) => s.role === "seer");
-          const sentThisRound = seerSigs.some((s) => s.round === st.round);
-          $("btn-seer-send").disabled = !me.alive || sentThisRound;
-          $("btn-seer-send").textContent = !me.alive
-            ? "已出局"
-            : sentThisRound
-              ? "本夜已送出查驗"
-              : "發送查驗暗號";
-          $("player-seer-history").innerHTML = seerSigs.length
-            ? seerSigs
-                .map(
-                  (s) => `
-          <div class="sig-card">
-            <div class="row-between"><strong>第${s.round}夜 查驗：${esc(s.targetName)}</strong>
-              <span class="badge ${s.status === "replied" ? (s.replyKind === "wolf" ? "badge-red" : "badge-green") : "badge-gold"}">${s.status === "replied" ? esc(s.replyText) : "等待主持人回傳..."}</span>
-            </div>
-          </div>`,
-                )
-                .join("")
-            : `<p class="small muted">尚無查驗紀錄。</p>`;
+        $("player-seer-panel").classList.toggle(
+          "hidden",
+          !(me.role === "seer" && st.started),
+        );
+        if (me.role === "seer" && st.started) {
+          const list = mySigs.filter((s) => s.role === "seer"),
+            sent = list.some((s) => s.round === st.round);
+          $("btn-seer-send").disabled = !me.alive || sent;
+          $("player-seer-history").innerHTML = list
+            .map(
+              (s) =>
+                `<div class="sig-card"><div class="row-between"><strong>第${s.round}夜 查驗：${esc(s.targetName)}</strong><span class="badge ${s.status === "replied" ? (s.replyKind === "wolf" ? "badge-red" : "badge-green") : "badge-gold"}">${s.status === "replied" ? esc(s.replyText) : "等待回傳..."}</span></div></div>`,
+            )
+            .join("");
         }
 
-        // 女巫面板
-        const showWitch = me.role === "witch" && st.started;
-        $("player-witch-panel").classList.toggle("hidden", !showWitch);
-        if (showWitch) {
-          const night = roomData.night || {};
+        $("player-witch-panel").classList.toggle(
+          "hidden",
+          !(me.role === "witch" && st.started),
+        );
+        if (me.role === "witch" && st.started) {
+          const night = roomData.night || {},
+            list = mySigs.filter((s) => s.role === "witch"),
+            sent = list.some((s) => s.round === st.round);
           $("player-potion-heal").textContent = me.potionHeal
             ? "解藥：可用"
-            : "解藥：已用完";
-          $("player-potion-heal").className =
-            `badge ${me.potionHeal ? "badge-green" : "badge-gray"}`;
+            : "解藥：已用";
           $("player-potion-poison").textContent = me.potionPoison
             ? "毒藥：可用"
-            : "毒藥：已用完";
-          $("player-potion-poison").className =
-            `badge ${me.potionPoison ? "badge-red" : "badge-gray"}`;
+            : "毒藥：已用";
           $("player-witch-notice").innerHTML = night.witchNotified
             ? `<strong>主持人通知：</strong>${esc(night.witchNoticeText)}`
             : "尚未收到主持人告知今晚刀口。";
-
-          const witchSigs = mySigs.filter((s) => s.role === "witch");
-          const sentThisRound = witchSigs.some((s) => s.round === st.round);
           $("btn-witch-heal").disabled =
             !me.alive ||
             !me.potionHeal ||
             !night.wolfTargetId ||
             !night.witchNotified ||
-            sentThisRound;
+            sent;
           $("btn-witch-poison").disabled =
-            !me.alive || !me.potionPoison || sentThisRound;
-          $("btn-witch-skip").disabled = !me.alive || sentThisRound;
-          $("player-witch-history").innerHTML = witchSigs.length
-            ? witchSigs
-                .map(
-                  (s) => `
-          <div class="sig-card role-witch">
-            <div class="row-between"><span><strong>第${s.round}夜：</strong>${esc(s.detail)}</span>
-              <span class="badge ${s.status === "replied" ? "badge-green" : "badge-gold"}">${s.status === "replied" ? esc(s.replyText) : "等待確認..."}</span>
-            </div>
-          </div>`,
-                )
-                .join("")
-            : "";
+            !me.alive || !me.potionPoison || sent;
+          $("btn-witch-skip").disabled = !me.alive || sent;
+          $("player-witch-history").innerHTML = list
+            .map(
+              (s) =>
+                `<div class="sig-card role-witch"><div class="row-between"><span><strong>第${s.round}夜：</strong>${esc(s.detail)}</span><span class="badge ${s.status === "replied" ? "badge-green" : "badge-gold"}">${s.status === "replied" ? esc(s.replyText) : "等待確認..."}</span></div></div>`,
+            )
+            .join("");
         }
 
-        // 守衛面板
-        const showGuard = me.role === "guard" && st.started;
-        $("player-guard-panel").classList.toggle("hidden", !showGuard);
-        if (showGuard) {
-          const lastP = players.find((p) => p.id === me.lastGuardId);
+        $("player-guard-panel").classList.toggle(
+          "hidden",
+          !(me.role === "guard" && st.started),
+        );
+        if (me.role === "guard" && st.started) {
+          const lastP = players.find((p) => p.id === me.lastGuardId),
+            list = mySigs.filter((s) => s.role === "guard"),
+            sent = list.some((s) => s.round === st.round);
           $("player-guard-last").textContent = lastP
             ? `上一晚已守護：${lastP.seat}號 ${lastP.name}（不可連續同人）`
             : "尚未守護過任何人。";
-          const guardSigs = mySigs.filter((s) => s.role === "guard");
-          const sentThisRound = guardSigs.some((s) => s.round === st.round);
-          $("btn-guard-send").disabled = !me.alive || sentThisRound;
-          $("btn-guard-skip").disabled = !me.alive || sentThisRound;
-          $("player-guard-history").innerHTML = guardSigs.length
-            ? guardSigs
-                .map(
-                  (s) => `
-          <div class="sig-card role-guard">
-            <div class="row-between"><span><strong>第${s.round}夜：</strong>${s.action === "skip" ? "空守" : "守護 " + esc(s.targetName)}</span>
-              <span class="badge ${s.status === "replied" ? "badge-blue" : "badge-gold"}">${s.status === "replied" ? esc(s.replyText) : "等待確認..."}</span>
-            </div>
-          </div>`,
-                )
-                .join("")
-            : "";
+          $("btn-guard-send").disabled = !me.alive || sent;
+          $("btn-guard-skip").disabled = !me.alive || sent;
+          $("player-guard-history").innerHTML = list
+            .map(
+              (s) =>
+                `<div class="sig-card role-guard"><div class="row-between"><span><strong>第${s.round}夜：</strong>${s.action === "skip" ? "空守" : "守護 " + esc(s.targetName)}</span><span class="badge ${s.status === "replied" ? "badge-blue" : "badge-gold"}">${s.status === "replied" ? esc(s.replyText) : "等待確認..."}</span></div></div>`,
+            )
+            .join("");
         }
 
-        // 投票區
-        renderPlayerVote(players, me, st);
-
-        // 終局揭曉
-        const over = st.phase === "GAME_OVER";
-        $("player-gameover-panel").classList.toggle("hidden", !over);
-        if (over) {
-          const wTxt =
-            st.winner === "good"
-              ? "好人陣營獲勝！"
-              : st.winner === "wolf"
-                ? "狼人陣營獲勝！"
-                : "本局結束";
-          $("player-gameover-content").innerHTML = `
-          <div class="badge ${st.winner === "good" ? "badge-green" : "badge-red"}" style="font-size:15px; margin-bottom:10px;">${wTxt}</div>
-          <div class="grid-players">${players
-            .map((p) => {
-              const r = ROLES[p.role] || {
-                emoji: "❓",
-                name: "未定",
-                badge: "badge-gray",
-              };
-              return `<div class="p-card ${p.alive ? "" : "dead"}"><div class="row-between"><span><strong>${p.seat}號 ${esc(p.name)}</strong></span><span class="badge ${r.badge}">${r.emoji} ${r.name}</span></div><span class="small muted">${p.alive ? "存活" : "出局"}</span></div>`;
-            })
-            .join("")}</div>`;
+        // 玩家投票區
+        const votes = roomData.votes?.[String(st.round || 1)] || {},
+          myChoice = votes[me.id] || "",
+          vb = $("player-vote-badge");
+        if (st.voteOpen) {
+          vb.textContent = "投票開放中";
+          vb.className = "badge badge-green";
+          if (!me.alive) {
+            $("player-vote-content").innerHTML =
+              `<p class="muted">你已出局，無法投票。</p>`;
+          } else {
+            const key = `${st.round}_${myChoice}_${aliveOpts.map((a) => a.id).join(",")}`;
+            if (key !== prevVoteKey) {
+              prevVoteKey = key;
+              $("player-vote-content").innerHTML =
+                `<div class="grid-2">${aliveOpts.map((p) => `<button class="vote-option ${myChoice === p.id ? "selected" : ""}" type="button" onclick="castVote('${p.id}')"><span><strong>${p.seat}號</strong> ${esc(p.name)}</span><span>${myChoice === p.id ? "✓" : ""}</span></button>`).join("")}<button class="vote-option ${myChoice === "SKIP" ? "selected" : ""}" type="button" onclick="castVote('SKIP')"><span>✋ 棄票</span><span>${myChoice === "SKIP" ? "✓" : ""}</span></button></div>`;
+            }
+          }
+        } else if (st.voteRevealed) {
+          vb.textContent = "結果已公開";
+          vb.className = "badge badge-gold";
+          prevVoteKey = "";
+          const { ranked, voters } = tallyVotes(players, votes),
+            total = Object.values(votes).length || 1;
+          $("player-vote-content").innerHTML = ranked
+            .map(
+              (it) =>
+                `<div class="bar-wrap"><div class="row-between"><strong>${esc(it.label)}</strong><span>${it.count} 票</span></div><div class="bar-bg"><div class="bar-fill" style="width:${Math.round((it.count / total) * 100)}%;"></div></div><div class="small muted">${(voters[it.id] || []).map((v) => `${v.seat}號${esc(v.name)}`).join("、")}</div></div>`,
+            )
+            .join("");
+        } else {
+          vb.textContent = "尚未開啟";
+          vb.className = "badge badge-gray";
+          prevVoteKey = "";
+          $("player-vote-content").innerHTML =
+            `<p class="muted">${myChoice ? "你的投票已鎖定，等待公開。" : "等待主持人開啟投票。"}</p>`;
         }
 
-        // 公開名單（絕不曝露他人身分）
+        $("player-gameover-panel").classList.toggle(
+          "hidden",
+          st.phase !== "GAME_OVER",
+        );
+        if (st.phase === "GAME_OVER") {
+          $("player-gameover-content").innerHTML =
+            `<div class="badge ${st.winner === "good" ? "badge-green" : "badge-red"}" style="font-size:15px; margin-bottom:10px;">${st.winner === "good" ? "好人陣營獲勝！" : "狼人陣營獲勝！"}</div><div class="grid-players">${players
+              .map((p) => {
+                const r = ROLES[p.role] || {
+                  emoji: "❓",
+                  name: "未定",
+                  badge: "badge-gray",
+                };
+                return `<div class="p-card ${p.alive ? "" : "dead"}"><div class="row-between"><strong>${p.seat}號 ${esc(p.name)}</strong><span class="badge ${r.badge}">${r.emoji} ${r.name}</span></div></div>`;
+              })
+              .join("")}</div>`;
+        }
+
         $("player-roster-count").textContent = players.length;
         $("player-roster-grid").innerHTML = players
           .map(
-            (p) => `
-        <div class="p-card ${p.alive ? "" : "dead"}">
-          <div class="p-head">
-            <div class="row" style="gap:6px;"><span class="seat-num">${p.seat}</span><strong>${esc(p.name)}${p.id === me.id ? "（你）" : ""}</strong></div>
-            <span class="badge ${p.alive ? "badge-green" : "badge-gray"}">${p.alive ? "存活" : "已出局"}</span>
-          </div>
-        </div>`,
+            (p) =>
+              `<div class="p-card ${p.alive ? "" : "dead"}"><div class="p-head"><div class="row" style="gap:6px;"><span class="seat-num">${p.seat}</span><strong>${esc(p.name)}${p.id === me.id ? "（你）" : ""}</strong></div><span class="badge ${p.alive ? "badge-green" : "badge-gray"}">${p.alive ? "存活" : "已出局"}</span></div></div>`,
           )
           .join("");
       }
 
-      function renderPlayerVote(players, me, st) {
-        const roundKey = String(st.round || 1);
-        const votes = roomData.votes?.[roundKey] || {};
-        const myChoice = votes[me.id] || "";
-        const badge = $("player-vote-badge");
-
-        if (st.voteOpen) {
-          badge.textContent = "投票開放中";
-          badge.className = "badge badge-green";
-          if (!me.alive) {
-            $("player-vote-content").innerHTML =
-              `<p class="muted">你已出局，無法參與本輪投票。</p>`;
-            return;
-          }
-          const alive = players.filter((p) => p.alive);
-          const key = `${roundKey}_${myChoice}_${alive.map((a) => a.id).join(",")}`;
-          if (key !== prevVoteKey) {
-            prevVoteKey = key;
-            $("player-vote-content").innerHTML = `
-            <p class="small muted" style="margin-top:0;">${myChoice ? "已投出！截止前可隨時點選更換。" : "請點擊下方你要放逐的對象："}</p>
-            <div class="grid-2">${alive
-              .map(
-                (p) => `
-              <button class="vote-option ${myChoice === p.id ? "selected" : ""}" type="button" onclick="castVote('${p.id}')">
-                <span><strong>${p.seat}號</strong> ${esc(p.name)}</span>
-                <span>${myChoice === p.id ? "✓ 已投" : ""}</span>
-              </button>`,
-              )
-              .join("")}
-              <button class="vote-option ${myChoice === "SKIP" ? "selected" : ""}" type="button" onclick="castVote('SKIP')">
-                <span>✋ 棄票</span><span>${myChoice === "SKIP" ? "✓ 已投" : ""}</span>
-              </button>
-            </div>`;
-          }
-        } else if (st.voteRevealed) {
-          badge.textContent = "結果已公開";
-          badge.className = "badge badge-gold";
-          prevVoteKey = "";
-          const { ranked, votersByTarget } = tallyVotes(players, votes);
-          const total = Object.values(votes).length || 1;
-          $("player-vote-content").innerHTML = ranked.length
-            ? ranked
-                .map(
-                  (item) => `
-          <div class="bar-wrap">
-            <div class="row-between"><strong>${esc(item.label)}</strong><span>${item.count} 票</span></div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round((item.count / total) * 100)}%;"></div></div>
-            <div class="small muted">${(votersByTarget[item.id] || []).map((v) => `${v.seat}號${esc(v.name)}`).join("、")}</div>
-          </div>`,
-                )
-                .join("")
-            : `<p class="muted">本輪無人投票。</p>`;
-        } else {
-          badge.textContent = "尚未開啟";
-          badge.className = "badge badge-gray";
-          prevVoteKey = "";
-          $("player-vote-content").innerHTML =
-            `<p class="muted">${myChoice ? "你的投票已鎖定，等待主持人公布結果。" : "等待主持人開啟本輪線上投票。"}</p>`;
-        }
-      }
-
-      /* ===== 全域操作函式（掛在 window 給 inline onclick 呼叫） ===== */
-      window.adjustRole = async (roleKey, delta) => {
+      /* ===== 全域操作函式 ===== */
+      window.adjustRole = async (k, d) => {
         if (!session?.isHost || !roomData) return;
-        const cur = Number(roomData.config?.[roleKey] || 0);
-        const total = ROLE_ORDER.reduce(
-          (s, k) => s + Number(roomData.config?.[k] || 0),
-          0,
-        );
-        const next = cur + delta;
-        if (next < 0) return;
-        if (delta > 0 && total >= MAX_PLAYERS)
-          return toast(`角色總數上限為 ${MAX_PLAYERS} 人`);
-        await DB.updatePath(session.roomCode, "config", { [roleKey]: next });
+        const next = Number(roomData.config?.[k] || 0) + d,
+          total = ROLE_ORDER.reduce(
+            (s, r) => s + Number(roomData.config?.[r] || 0),
+            0,
+          );
+        if (next < 0 || (d > 0 && total >= MAX_PLAYERS)) return;
+        await DB.updatePath(session.roomCode, "config", { [k]: next });
       };
-
       window.kickPlayer = async (pid) => {
-        if (!session?.isHost || !confirm("確定要將這位玩家移出房間嗎？"))
-          return;
-        await DB.removePath(session.roomCode, `players/${pid}`);
-        toast("已移出玩家");
+        if (confirm("確定移出此玩家？")) {
+          await DB.removePath(session.roomCode, `players/${pid}`);
+          toast("已移出玩家");
+        }
       };
-
       window.toggleAlive = async (pid) => {
         const p = roomData?.players?.[pid];
-        if (!p) return;
-        if (p.alive) {
-          await DB.updatePath(session.roomCode, `players/${pid}`, {
-            alive: false,
-            deathReason: "voted",
-            nightMark: "",
-          });
-        } else {
-          await DB.updatePath(session.roomCode, `players/${pid}`, {
-            alive: true,
-            deathReason: "",
-          });
-        }
+        if (p)
+          await DB.updatePath(
+            session.roomCode,
+            `players/${pid}`,
+            p.alive
+              ? { alive: false, deathReason: "voted", nightMark: "" }
+              : { alive: true, deathReason: "" },
+          );
       };
-
-      window.setNightMark = async (pid, mark) => {
+      window.setNightMark = async (pid, m) => {
         const p = roomData?.players?.[pid];
         if (!p) return;
-        const nextMark = p.nightMark === mark ? "" : mark;
+        const nm = p.nightMark === m ? "" : m;
         await DB.updatePath(session.roomCode, `players/${pid}`, {
-          nightMark: nextMark,
+          nightMark: nm,
         });
-        if (mark === "killed" && nextMark === "killed") {
+        if (m === "killed" && nm === "killed")
           await DB.updatePath(session.roomCode, "night", {
             wolfTargetId: pid,
             wolfTargetName: `${p.seat}號 ${p.name}`,
           });
-        }
       };
-
       window.togglePotion = async (pid, kind) => {
         const p = roomData?.players?.[pid];
-        if (!p) return;
-        if (kind === "heal")
-          await DB.updatePath(session.roomCode, `players/${pid}`, {
-            potionHeal: !p.potionHeal,
-          });
-        else
-          await DB.updatePath(session.roomCode, `players/${pid}`, {
-            potionPoison: !p.potionPoison,
-          });
+        if (p)
+          await DB.updatePath(
+            session.roomCode,
+            `players/${pid}`,
+            kind === "heal"
+              ? { potionHeal: !p.potionHeal }
+              : { potionPoison: !p.potionPoison },
+          );
       };
-
-      window.replySeer = async (sigId, kind) => {
-        const txt = kind === "wolf" ? "查驗結果：狼人 🐺" : "查驗結果：好人 👍";
-        await DB.updatePath(session.roomCode, `signals/${sigId}`, {
+      window.replySeer = async (id, k) => {
+        await DB.updatePath(session.roomCode, `signals/${id}`, {
           status: "replied",
-          replyKind: kind,
-          replyText: txt,
+          replyKind: k,
+          replyText: k === "wolf" ? "查驗結果：狼人 🐺" : "查驗結果：好人 👍",
           replyTs: DB.getNow(),
         });
-        toast(`已回傳給預言家：${txt}`);
+        toast("已回傳預言家");
       };
-
-      window.replyWitch = async (sigId, act) => {
-        const sig = roomData?.signals?.[sigId];
-        if (!sig) return;
-        const witch = roomData?.players?.[sig.senderId];
-        if (act === "heal" && sig.targetId) {
-          await DB.updatePath(session.roomCode, `players/${sig.targetId}`, {
+      window.replyWitch = async (id, act) => {
+        const s = roomData?.signals?.[id];
+        if (!s) return;
+        if (act === "heal" && s.targetId) {
+          await DB.updatePath(session.roomCode, `players/${s.targetId}`, {
             nightMark: "saved",
           });
-          if (witch)
-            await DB.updatePath(session.roomCode, `players/${witch.id}`, {
-              potionHeal: false,
-            });
-          await DB.updatePath(session.roomCode, "night", {
-            witchSavedId: sig.targetId,
+          await DB.updatePath(session.roomCode, `players/${s.senderId}`, {
+            potionHeal: false,
           });
-          await DB.updatePath(session.roomCode, `signals/${sigId}`, {
+          await DB.updatePath(session.roomCode, "night", {
+            witchSavedId: s.targetId,
+          });
+          await DB.updatePath(session.roomCode, `signals/${id}`, {
             status: "replied",
             replyKind: "ok",
-            replyText: `已確認使用解藥救 ${sig.targetName}`,
+            replyText: `已確認救 ${s.targetName}`,
             replyTs: DB.getNow(),
           });
-        } else if (act === "poison" && sig.targetId) {
-          await DB.updatePath(session.roomCode, `players/${sig.targetId}`, {
+        } else if (act === "poison" && s.targetId) {
+          await DB.updatePath(session.roomCode, `players/${s.targetId}`, {
             nightMark: "poisoned",
           });
-          if (witch)
-            await DB.updatePath(session.roomCode, `players/${witch.id}`, {
-              potionPoison: false,
-            });
+          await DB.updatePath(session.roomCode, `players/${s.senderId}`, {
+            potionPoison: false,
+          });
           await DB.updatePath(session.roomCode, "night", {
-            witchPoisonId: sig.targetId,
+            witchPoisonId: s.targetId,
           });
-          await DB.updatePath(session.roomCode, `signals/${sigId}`, {
+          await DB.updatePath(session.roomCode, `signals/${id}`, {
             status: "replied",
             replyKind: "ok",
-            replyText: `已確認使用毒藥毒殺 ${sig.targetName}`,
-            replyTs: DB.getNow(),
-          });
-        } else if (act === "skip") {
-          await DB.updatePath(session.roomCode, `signals/${sigId}`, {
-            status: "replied",
-            replyKind: "ok",
-            replyText: "收到，今晚不使用藥水",
+            replyText: `已確認毒殺 ${s.targetName}`,
             replyTs: DB.getNow(),
           });
         } else {
-          await DB.updatePath(session.roomCode, `signals/${sigId}`, {
+          await DB.updatePath(session.roomCode, `signals/${id}`, {
             status: "replied",
-            replyKind: "reject",
-            replyText: "主持人退回此用藥請求（請確認藥水狀態或規則）",
+            replyKind: act === "skip" ? "ok" : "reject",
+            replyText: act === "skip" ? "收到：今晚不用藥" : "主持人退回請求",
             replyTs: DB.getNow(),
           });
         }
-        toast("已回覆女巫並更新狀態");
+        toast("已回覆女巫");
       };
-
-      window.replyGuard = async (sigId, act) => {
-        const sig = roomData?.signals?.[sigId];
-        if (!sig) return;
+      window.replyGuard = async (id, act) => {
+        const s = roomData?.signals?.[id];
+        if (!s) return;
         if (act === "confirm") {
-          if (sig.action !== "skip" && sig.targetId) {
-            await DB.updatePath(session.roomCode, `players/${sig.targetId}`, {
+          if (s.action !== "skip" && s.targetId) {
+            await DB.updatePath(session.roomCode, `players/${s.targetId}`, {
               nightMark: "guarded",
             });
-            await DB.updatePath(session.roomCode, `players/${sig.senderId}`, {
-              lastGuardId: sig.targetId,
+            await DB.updatePath(session.roomCode, `players/${s.senderId}`, {
+              lastGuardId: s.targetId,
             });
             await DB.updatePath(session.roomCode, "night", {
-              guardTargetId: sig.targetId,
+              guardTargetId: s.targetId,
             });
           } else {
-            await DB.updatePath(session.roomCode, `players/${sig.senderId}`, {
+            await DB.updatePath(session.roomCode, `players/${s.senderId}`, {
               lastGuardId: "",
             });
             await DB.updatePath(session.roomCode, "night", {
               guardTargetId: "",
             });
           }
-          await DB.updatePath(session.roomCode, `signals/${sigId}`, {
+          await DB.updatePath(session.roomCode, `signals/${id}`, {
             status: "replied",
             replyKind: "ok",
             replyText:
-              sig.action === "skip"
-                ? "收到：今晚空守"
-                : `已確認守護 ${sig.targetName}`,
+              s.action === "skip" ? "收到：空守" : `已守護 ${s.targetName}`,
             replyTs: DB.getNow(),
           });
         } else {
-          await DB.updatePath(session.roomCode, `signals/${sigId}`, {
+          await DB.updatePath(session.roomCode, `signals/${id}`, {
             status: "replied",
             replyKind: "reject",
-            replyText: "不符合守護規則（例：不可連守同人），請重選",
+            replyText: "不符合守護規則，請重選",
             replyTs: DB.getNow(),
           });
         }
         toast("已回覆守衛");
       };
-
-      window.castVote = async (targetId) => {
-        if (!session || session.isHost || !roomData?.state?.voteOpen) return;
-        const rk = String(roomData.state.round || 1);
-        await DB.setPath(
-          session.roomCode,
-          `votes/${rk}/${session.playerId}`,
-          targetId,
-        );
-        playTone("chime");
-        toast("投票已送出同步！");
+      window.castVote = async (tid) => {
+        if (session && !session.isHost && roomData?.state?.voteOpen) {
+          await DB.setPath(
+            session.roomCode,
+            `votes/${roomData.state.round || 1}/${session.playerId}`,
+            tid,
+          );
+          playTone("chime");
+          toast("投票已同步！");
+        }
       };
-
       window.eliminateByVote = async (pid) => {
-        const p = roomData?.players?.[pid];
-        if (!p) return;
         await DB.updatePath(session.roomCode, `players/${pid}`, {
           alive: false,
           deathReason: "voted",
@@ -3491,36 +3739,71 @@
           phase: "DAY_RESULT",
           voteOpen: false,
         });
-        toast(`已將 ${p.seat}號 ${p.name} 標記為放逐出局`);
+        toast("已標記放逐出局");
       };
+
+      async function sendWolfMsg(text, kind, isHost) {
+        if (!session || !roomData) return;
+        const me = isHost ? null : roomData.players?.[session.playerId];
+        await DB.pushPath(session.roomCode, "wolfChat", {
+          round: roomData.state?.round || 1,
+          senderId: session.playerId,
+          senderName: session.name,
+          seat: me?.seat || 0,
+          isHost: !!isHost,
+          kind,
+          text,
+          ts: DB.getNow(),
+        });
+      }
 
       /* ===== 事件綁定 ===== */
       function initEvents() {
-        // 填寫階段下拉選單
-        $("host-phase-select").innerHTML = PHASES.map(
-          (p) => `<option value="${p.id}">${p.name}</option>`,
-        ).join("");
-
-        // URL 邀請連結自動填入房號
-        const params = new URLSearchParams(location.search);
-        if (params.get("room"))
-          $("input-join-code").value = params
-            .get("room")
-            .replace(/\D/g, "")
-            .slice(0, 4);
+        const urlRoom = (new URLSearchParams(location.search).get("room") || "")
+          .replace(/\D/g, "")
+          .slice(0, 4);
+        if (urlRoom.length === 4) {
+          $("input-join-code").value = urlRoom;
+          $("lobby-qr-banner").innerHTML =
+            `📱 已透過 QR Code 自動帶入房號 <strong>${esc(urlRoom)}</strong>！請輸入姓名後點「<strong>加入房間</strong>」。`;
+          $("lobby-qr-banner").classList.remove("hidden");
+          setTimeout(() => $("input-name").focus(), 120);
+        }
 
         $("btn-create-room").onclick = handleCreateRoom;
         $("btn-join-room").onclick = handleJoinRoom;
         $("btn-leave-room").onclick = () => {
-          if (confirm("確定要離開目前房間嗎？")) leaveRoom();
+          if (confirm("確定離開房間？")) leaveRoom();
         };
-        $("btn-copy-link").onclick = () => {
-          const base = location.href.split("?")[0];
-          const link = `${base}?room=${session.roomCode}`;
-          navigator.clipboard?.writeText(link).then(
-            () => toast(`已複製邀請連結（房號 ${session.roomCode}）`),
-            () => toast(`房號：${session.roomCode}（瀏覽器未允許自動複製）`),
-          );
+        $("btn-copy-link").onclick = copyInviteLink;
+
+        $("btn-open-qr").onclick = openQrModal;
+        $("btn-qr-enlarge").onclick = openQrModal;
+        $("qr-inline-box").onclick = openQrModal;
+        $("btn-qr-copy").onclick = copyInviteLink;
+        $("btn-qr-copy-modal").onclick = copyInviteLink;
+        $("btn-qr-download-inline").onclick = () =>
+          downloadQrCanvas($("qr-inline-canvas"));
+        $("btn-qr-download-modal").onclick = () =>
+          downloadQrCanvas($("qr-modal-canvas"));
+        $("btn-qr-apply-base").onclick = () => {
+          const cleaned = normalizeBaseUrl($("input-qr-base-url").value);
+          if (!/^https?:\/\//i.test(cleaned))
+            return toast("請輸入完整的 http:// 或 https:// 網址");
+          customQrBaseUrl = cleaned;
+          localStorage.setItem(STORAGE_KEY_QR_BASE, customQrBaseUrl);
+          lastInlineQrUrl = "";
+          if (roomData) renderHostQrInline(roomData.state || {});
+          openQrModal();
+          toast("已更新 QR Code 網址！");
+        };
+        $("btn-qr-reset-base").onclick = () => {
+          customQrBaseUrl = "";
+          localStorage.removeItem(STORAGE_KEY_QR_BASE);
+          lastInlineQrUrl = "";
+          if (roomData) renderHostQrInline(roomData.state || {});
+          openQrModal();
+          toast("已還原預設網址");
         };
 
         const toggleMute = () => {
@@ -3531,10 +3814,9 @@
         $("btn-mute-lobby").onclick = toggleMute;
         $("btn-mute-top").onclick = toggleMute;
 
-        // 彈窗控制
         $("btn-open-fb-modal").onclick = () => {
-          const cur = DB.getActiveConfig();
-          if (cur) $("textarea-fb-config").value = JSON.stringify(cur, null, 2);
+          const c = DB.getActiveConfig();
+          if (c) $("textarea-fb-config").value = JSON.stringify(c, null, 2);
           $("modal-firebase").classList.remove("hidden");
         };
         $("btn-open-rules").onclick = () =>
@@ -3547,88 +3829,71 @@
           b.onclick = () => $(b.dataset.closeModal).classList.add("hidden");
         });
 
-        // Firebase 設定儲存與解析
         $("btn-fb-save").onclick = () => {
           const raw = $("textarea-fb-config").value.trim();
-          const pick = (k) => {
-            const m = raw.match(
-              new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`),
-            );
-            return m ? m[1].trim() : "";
-          };
+          const pick = (k) =>
+            (raw.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`)) ||
+              [])[1]?.trim() || "";
           const cfg = {
             apiKey: pick("apiKey"),
             authDomain: pick("authDomain"),
             databaseURL: pick("databaseURL"),
             projectId: pick("projectId"),
           };
-          if (!cfg.apiKey)
-            return toast("找不到 apiKey，請確認貼上的設定碼是否完整！");
-          if (!cfg.databaseURL)
-            return toast(
-              "找不到 databaseURL，請確認已在 Firebase 控制台建立 Realtime Database！",
-            );
+          if (!cfg.apiKey || !cfg.databaseURL)
+            return toast("請確認包含 apiKey 與 databaseURL");
           localStorage.setItem(STORAGE_KEY_FB, JSON.stringify(cfg));
-          toast("設定已儲存，重新載入套用雲端連線...");
-          setTimeout(() => location.reload(), 650);
+          toast("設定已儲存，重新載入套用...");
+          setTimeout(() => location.reload(), 600);
         };
         $("btn-fb-use-local").onclick = () => {
           localStorage.removeItem(STORAGE_KEY_FB);
-          toast("已切回本機多開測試模式...");
-          setTimeout(() => location.reload(), 500);
+          setTimeout(() => location.reload(), 400);
         };
 
-        // 主持人頁籤
-        document.querySelectorAll("[data-host-tab]").forEach((btn) => {
-          btn.onclick = () => {
-            currentHostTab = btn.dataset.hostTab;
+        document.querySelectorAll("[data-host-tab]").forEach((b) => {
+          b.onclick = () => {
+            currentHostTab = b.dataset.hostTab;
             document
               .querySelectorAll("[data-host-tab]")
-              .forEach((b) => b.classList.toggle("active", b === btn));
-            ["overview", "inbox", "vote", "score"].forEach((t) => {
+              .forEach((x) => x.classList.toggle("active", x === b));
+            ["overview", "inbox", "vote", "score"].forEach((t) =>
               $(`host-tab-${t}`).classList.toggle(
                 "hidden",
                 t !== currentHostTab,
-              );
-            });
+              ),
+            );
+          };
+        });
+        document.querySelectorAll("[data-preset]").forEach((b) => {
+          b.onclick = async () => {
+            if (PRESETS[b.dataset.preset])
+              await DB.setPath(session.roomCode, "config", {
+                ...PRESETS[b.dataset.preset],
+              });
           };
         });
 
-        // 角色預設組合按鈕
-        document.querySelectorAll("[data-preset]").forEach((btn) => {
-          btn.onclick = async () => {
-            const preset = PRESETS[btn.dataset.preset];
-            if (preset && session?.isHost) {
-              await DB.setPath(session.roomCode, "config", { ...preset });
-              toast(`已套用 ${btn.dataset.preset} 人預設組合`);
-            }
-          };
-        });
-
-        // 隨機發牌
         $("btn-deal-roles").onclick = async () => {
-          const players = getPlayersSorted(roomData);
-          const cfg = roomData.config || {};
-          const deck = [];
+          const players = getPlayersSorted(roomData),
+            cfg = roomData.config || {},
+            deck = [];
           ROLE_ORDER.forEach((k) => {
             for (let i = 0; i < Number(cfg[k] || 0); i++) deck.push(k);
           });
-          if (players.length < 1)
-            return toast("至少需要 1 位玩家加入才能發牌！");
-          if (deck.length !== players.length)
+          if (!players.length || deck.length !== players.length)
             return toast(
-              `角色總數（${deck.length}）與目前玩家人數（${players.length}）不符，請先微調角色！`,
+              `角色總數（${deck.length}）與玩家人數（${players.length}）不符！`,
             );
-          // Fisher-Yates 洗牌
           for (let i = deck.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [deck[i], deck[j]] = [deck[j], deck[i]];
           }
-          const nextPlayers = {};
-          players.forEach((p, idx) => {
-            nextPlayers[p.id] = {
+          const np = {};
+          players.forEach((p, i) => {
+            np[p.id] = {
               ...p,
-              role: deck[idx],
+              role: deck[i],
               alive: true,
               deathReason: "",
               nightMark: "",
@@ -3637,7 +3902,7 @@
               lastGuardId: "",
             };
           });
-          await DB.setPath(session.roomCode, "players", nextPlayers);
+          await DB.setPath(session.roomCode, "players", np);
           await DB.setPath(session.roomCode, "wolfChat", {});
           await DB.setPath(session.roomCode, "signals", {});
           await DB.setPath(session.roomCode, "votes", {});
@@ -3662,31 +3927,31 @@
             scoredGameId: "",
           });
           playTone("signal");
-          toast("已完成隨機發牌，進入第 1 夜！");
+          toast("已隨機發牌，進入第 1 夜！");
         };
 
-        // 階段控制
         $("host-phase-select").onchange = async (e) => {
           await DB.updatePath(session.roomCode, "state", {
             phase: e.target.value,
           });
         };
         $("btn-phase-prev").onclick = async () => {
-          const idx = PHASES.findIndex((p) => p.id === roomData?.state?.phase);
+          const active = getActivePhases();
+          let idx = active.findIndex((p) => p.id === roomData?.state?.phase);
+          if (idx === -1) idx = active.length - 1;
           if (idx > 0)
             await DB.updatePath(session.roomCode, "state", {
-              phase: PHASES[idx - 1].id,
+              phase: active[idx - 1].id,
             });
         };
         $("btn-phase-next").onclick = async () => {
-          const st = roomData?.state || {};
-          const idx = PHASES.findIndex((p) => p.id === st.phase);
+          const st = roomData?.state || {},
+            active = getActivePhases(),
+            idx = active.findIndex((p) => p.id === st.phase);
           if (st.phase === "DAY_RESULT") {
-            // 進入下一夜：重置當夜暫存標記
-            const nextRound = (st.round || 1) + 1;
-            const players = getPlayersSorted(roomData);
-            const cleared = {};
-            players.forEach((p) => {
+            const nextR = (st.round || 1) + 1,
+              cleared = {};
+            getPlayersSorted(roomData).forEach((p) => {
               cleared[p.id] = { ...p, nightMark: "" };
             });
             await DB.setPath(session.roomCode, "players", cleared);
@@ -3701,25 +3966,24 @@
             });
             await DB.updatePath(session.roomCode, "state", {
               phase: "NIGHT_START",
-              round: nextRound,
+              round: nextR,
               voteOpen: false,
               voteRevealed: false,
             });
-            toast(`已進入第 ${nextRound} 夜`);
-          } else if (idx >= 0 && idx < PHASES.length - 1) {
+            toast(`已進入第 ${nextR} 夜`);
+          } else if (idx >= 0 && idx < active.length - 1) {
             await DB.updatePath(session.roomCode, "state", {
-              phase: PHASES[idx + 1].id,
+              phase: active[idx + 1].id,
             });
           }
         };
 
-        // 倒數計時器
         document.querySelectorAll("[data-timer]").forEach((b) => {
           b.onclick = async () => {
-            const sec = Number(b.dataset.timer);
+            const s = Number(b.dataset.timer);
             await DB.updatePath(session.roomCode, "state", {
-              timerDuration: sec,
-              timerRemaining: sec,
+              timerDuration: s,
+              timerRemaining: s,
               timerRunning: false,
               timerEndAt: 0,
             });
@@ -3727,87 +3991,74 @@
         });
         $("btn-timer-toggle").onclick = async () => {
           const st = roomData?.state || {};
-          if (st.timerRunning) {
-            const rem = Math.max(
-              0,
-              Math.ceil((st.timerEndAt - DB.getNow()) / 1000),
-            );
+          if (st.timerRunning)
             await DB.updatePath(session.roomCode, "state", {
               timerRunning: false,
-              timerRemaining: rem,
+              timerRemaining: Math.max(
+                0,
+                Math.ceil((st.timerEndAt - DB.getNow()) / 1000),
+              ),
               timerEndAt: 0,
             });
-          } else {
-            const rem = Math.max(
-              1,
-              Number(st.timerRemaining || st.timerDuration || 60),
-            );
+          else
             await DB.updatePath(session.roomCode, "state", {
               timerRunning: true,
-              timerEndAt: DB.getNow() + rem * 1000,
+              timerEndAt:
+                DB.getNow() +
+                Math.max(1, Number(st.timerRemaining || 60)) * 1000,
             });
-          }
         };
         $("btn-timer-reset").onclick = async () => {
-          const dur = Number(roomData?.state?.timerDuration || 60);
           await DB.updatePath(session.roomCode, "state", {
             timerRunning: false,
-            timerRemaining: dur,
+            timerRemaining: Number(roomData?.state?.timerDuration || 60),
             timerEndAt: 0,
           });
         };
         $("btn-timer-plus15").onclick = async () => {
           const st = roomData?.state || {};
-          if (st.timerRunning) {
-            await DB.updatePath(session.roomCode, "state", {
-              timerEndAt: (st.timerEndAt || DB.getNow()) + 15000,
-            });
-          } else {
-            await DB.updatePath(session.roomCode, "state", {
-              timerRemaining: Number(st.timerRemaining || 0) + 15,
-            });
-          }
+          await DB.updatePath(
+            session.roomCode,
+            "state",
+            st.timerRunning
+              ? { timerEndAt: (st.timerEndAt || DB.getNow()) + 15000 }
+              : { timerRemaining: Number(st.timerRemaining || 0) + 15 },
+          );
         };
 
-        // 昨夜結算套用
         $("btn-resolve-night").onclick = async () => {
-          const players = getPlayersSorted(roomData);
-          const deaths = computeNightDeaths(players, roomData.night || {});
-          let summary = "平安夜（無人倒牌）。";
-          if (deaths.length) {
-            for (const d of deaths) {
-              await DB.updatePath(session.roomCode, `players/${d.player.id}`, {
-                alive: false,
-                deathReason: d.reason,
-              });
-            }
-            summary = `昨晚倒牌：${deaths.map((d) => `${d.player.seat}號 ${d.player.name}`).join("、")}。`;
-          }
+          const deaths = computeNightDeaths(
+            getPlayersSorted(roomData),
+            roomData.night || {},
+          );
+          for (const d of deaths)
+            await DB.updatePath(session.roomCode, `players/${d.player.id}`, {
+              alive: false,
+              deathReason: d.reason,
+            });
           await DB.updatePath(session.roomCode, "state", {
             phase: "DAY_ANNOUNCE",
-            lastNightSummary: summary,
+            lastNightSummary: deaths.length
+              ? `昨晚倒牌：${deaths.map((d) => `${d.player.seat}號 ${d.player.name}`).join("、")}。`
+              : "平安夜（無人倒牌）。",
           });
-          toast("已套用昨夜結算並前進天亮階段！");
+          toast("已套用昨夜結算！");
         };
         $("btn-clear-night-marks").onclick = async () => {
-          const players = getPlayersSorted(roomData);
-          for (const p of players) {
+          for (const p of getPlayersSorted(roomData))
             if (p.nightMark)
               await DB.updatePath(session.roomCode, `players/${p.id}`, {
                 nightMark: "",
               });
-          }
-          toast("已清除暫時夜晚標記");
+          toast("已清除夜晚標記");
         };
-
-        // 勝負與再來一局
         $("btn-win-good").onclick = async () => {
           await DB.updatePath(session.roomCode, "state", {
             phase: "GAME_OVER",
             winner: "good",
             voteOpen: false,
           });
-          toast("已判定好人陣營獲勝！請至「計分與紀錄」套用計分");
+          toast("已判定好人勝利！");
         };
         $("btn-win-wolf").onclick = async () => {
           await DB.updatePath(session.roomCode, "state", {
@@ -3815,15 +4066,13 @@
             winner: "wolf",
             voteOpen: false,
           });
-          toast("已判定狼人陣營獲勝！請至「計分與紀錄」套用計分");
+          toast("已判定狼人勝利！");
         };
         $("btn-next-game").onclick = async () => {
-          if (!confirm("確定開啟新一局？將保留目前房間內玩家與已存檔積分。"))
-            return;
-          const players = getPlayersSorted(roomData);
-          const resetP = {};
-          players.forEach((p) => {
-            resetP[p.id] = {
+          if (!confirm("開啟新一局（保留玩家與積分）？")) return;
+          const rp = {};
+          getPlayersSorted(roomData).forEach((p) => {
+            rp[p.id] = {
               ...p,
               role: "",
               alive: true,
@@ -3834,7 +4083,7 @@
               lastGuardId: "",
             };
           });
-          await DB.setPath(session.roomCode, "players", resetP);
+          await DB.setPath(session.roomCode, "players", rp);
           await DB.setPath(session.roomCode, "wolfChat", {});
           await DB.setPath(session.roomCode, "signals", {});
           await DB.setPath(session.roomCode, "votes", {});
@@ -3859,34 +4108,22 @@
             gameId: uid("g"),
             scoredGameId: "",
           });
-          toast("已重設為準備階段，可調整角色後重新發牌！");
+          toast("已重設為準備階段");
         };
 
-        // 主持人通知女巫刀口
         $("host-witch-target-select").onchange = () => {
           $("host-witch-target-select")._userTouched = true;
         };
         $("btn-notify-witch-kill").onclick = async () => {
-          const tid = $("host-witch-target-select").value;
-          const p = roomData?.players?.[tid];
-          if (!p) return toast("請先選擇倒牌玩家");
-          const witch = getPlayersSorted(roomData).find(
-            (x) => x.role === "witch",
-          );
-          if (
-            witch &&
-            !witch.potionHeal &&
-            !confirm("女巫解藥已用完，一般規則通常不再告知刀口。仍要通知嗎？")
-          )
-            return;
-          const msg = `今晚倒牌的是 ${p.seat}號 ${p.name}`;
+          const p = roomData?.players?.[$("host-witch-target-select").value];
+          if (!p) return toast("請選擇倒牌玩家");
           await DB.updatePath(session.roomCode, "night", {
             wolfTargetId: p.id,
             wolfTargetName: `${p.seat}號 ${p.name}`,
             witchNotified: true,
-            witchNoticeText: msg,
+            witchNoticeText: `今晚倒牌的是 ${p.seat}號 ${p.name}`,
           });
-          toast(`已推播刀口給女巫：${msg}`);
+          toast("已通知女巫刀口");
         };
         $("btn-notify-witch-none").onclick = async () => {
           await DB.updatePath(session.roomCode, "night", {
@@ -3895,9 +4132,8 @@
             witchNotified: true,
             witchNoticeText: "今晚平安夜，無人倒牌",
           });
-          toast("已通知女巫今晚平安夜");
+          toast("已通知女巫平安夜");
         };
-
         $("btn-filter-signals").onclick = () => {
           filterSignalCurrentRound = !filterSignalCurrentRound;
           $("btn-filter-signals").textContent = filterSignalCurrentRound
@@ -3906,69 +4142,53 @@
           renderHostInbox(getPlayersSorted(roomData), roomData.state || {});
         };
 
-        // 主持人回覆狼人頻道
         document.querySelectorAll("[data-host-wolf-quick]").forEach((b) => {
           b.onclick = () => sendWolfMsg(b.dataset.hostWolfQuick, "host", true);
         });
         $("btn-host-wolf-send").onclick = () => {
-          const txt = $("input-host-wolf-msg").value.trim();
-          if (!txt) return;
-          sendWolfMsg(txt, "host", true);
-          $("input-host-wolf-msg").value = "";
+          const t = $("input-host-wolf-msg").value.trim();
+          if (t) {
+            sendWolfMsg(t, "host", true);
+            $("input-host-wolf-msg").value = "";
+          }
         };
 
-        // 投票控制
         $("btn-vote-open").onclick = async () => {
           await DB.updatePath(session.roomCode, "state", {
             voteOpen: true,
             voteRevealed: false,
           });
-          toast("已開啟即時線上投票！");
+          toast("已開啟投票！");
         };
         $("btn-vote-lock").onclick = async () => {
           await DB.updatePath(session.roomCode, "state", { voteOpen: false });
-          toast("已鎖定停止投票");
+          toast("已鎖定投票");
         };
         $("btn-vote-reveal").onclick = async () => {
           await DB.updatePath(session.roomCode, "state", {
             voteOpen: false,
             voteRevealed: true,
           });
-          toast("已將投票結果公開給所有人！");
+          toast("已公開結果！");
         };
         $("btn-vote-clear").onclick = async () => {
-          if (!confirm("確定清空本輪所有票數嗎？")) return;
-          const rk = String(roomData?.state?.round || 1);
-          await DB.removePath(session.roomCode, `votes/${rk}`);
-          await DB.updatePath(session.roomCode, "state", {
-            voteRevealed: false,
-          });
+          if (confirm("清空本輪票數？")) {
+            await DB.removePath(
+              session.roomCode,
+              `votes/${roomData?.state?.round || 1}`,
+            );
+            await DB.updatePath(session.roomCode, "state", {
+              voteRevealed: false,
+            });
+          }
         };
 
-        // 計分與 CSV 匯出
         $("btn-apply-score").onclick = async () => {
           const st = roomData?.state || {};
-          if (!st.winner) return toast("請先判定好人或狼人勝利！");
-          if (st.scoredGameId === st.gameId)
-            return toast("本局已完成計分，不會重複計算");
-          const wPts = Math.max(0, Number($("score-win").value || 0));
-          const aPts = Math.max(0, Number($("score-alive").value || 0));
-          const lPts = Math.max(0, Number($("score-lose").value || 0));
-          const players = getPlayersSorted(roomData);
-          const recPlayers = players.map((p) => {
-            const r = ROLES[p.role] || { name: "未定", faction: "good" };
-            const won = r.faction === st.winner;
-            const points = won ? wPts + (p.alive ? aPts : 0) : lPts;
-            return {
-              seat: p.seat,
-              name: p.name,
-              role: p.role,
-              roleName: r.name,
-              alive: !!p.alive,
-              won,
-              points,
-            };
-          });
+          if (!st.winner || st.scoredGameId === st.gameId) return;
+          const w = Number($("score-win").value || 0),
+            a = Number($("score-alive").value || 0),
+            l = Number($("score-lose").value || 0);
           const store = loadStoreData();
           store.matches.push({
             id: st.gameId,
@@ -3976,46 +4196,55 @@
             roomCode: session.roomCode,
             rounds: st.round || 1,
             winner: st.winner,
-            players: recPlayers,
+            players: getPlayersSorted(roomData).map((p) => {
+              const r = ROLES[p.role] || { name: "未定", faction: "good" },
+                won = r.faction === st.winner;
+              return {
+                seat: p.seat,
+                name: p.name,
+                role: p.role,
+                roleName: r.name,
+                alive: !!p.alive,
+                won,
+                points: won ? w + (p.alive ? a : 0) : l,
+              };
+            }),
           });
           saveStoreData(store);
           await DB.updatePath(session.roomCode, "state", {
             scoredGameId: st.gameId,
           });
-          toast("本局計分已寫入瀏覽器戰績紀錄！");
+          toast("計分已存檔！");
         };
-
         const exportSummary = () => {
-          const board = computeLeaderboard(loadStoreData());
-          if (!board.length) return toast("目前尚無戰績資料可匯出");
-          const rows = [["名次", "玩家姓名", "總場次", "勝場", "累計總分"]];
-          board.forEach((r, i) =>
-            rows.push([i + 1, r.name, r.games, r.wins, r.points]),
-          );
-          downloadCsv("月夜狼人殺_戰績總表.csv", rows);
+          const b = computeLeaderboard(loadStoreData());
+          if (!b.length) return toast("尚無戰績");
+          downloadCsv("月夜狼人殺_戰績總表.csv", [
+            ["名次", "玩家姓名", "總場次", "勝場", "總分"],
+            ...b.map((r, i) => [i + 1, r.name, r.games, r.wins, r.points]),
+          ]);
         };
         $("btn-export-summary-csv").onclick = exportSummary;
         $("btn-lobby-export-csv").onclick = exportSummary;
-
         $("btn-export-detail-csv").onclick = () => {
-          const store = loadStoreData();
-          if (!store.matches.length) return toast("目前尚無詳細對局可匯出");
+          const st = loadStoreData();
+          if (!st.matches.length) return toast("尚無紀錄");
           const rows = [
             [
-              "對局日期",
+              "日期",
               "房號",
-              "總回合",
-              "獲勝陣營",
+              "回合",
+              "勝方",
               "座位",
-              "玩家姓名",
+              "姓名",
               "角色",
-              "最終狀態",
+              "狀態",
               "勝負",
-              "本局得分",
+              "得分",
             ],
           ];
-          store.matches.forEach((m) => {
-            m.players.forEach((p) => {
+          st.matches.forEach((m) =>
+            m.players.forEach((p) =>
               rows.push([
                 m.date,
                 m.roomCode,
@@ -4027,34 +4256,26 @@
                 p.alive ? "存活" : "出局",
                 p.won ? "勝" : "敗",
                 p.points,
-              ]);
-            });
-          });
+              ]),
+            ),
+          );
           downloadCsv("月夜狼人殺_詳細對局紀錄.csv", rows);
         };
-
         $("btn-clear-history").onclick = () => {
-          if (
-            !confirm("確定要清空所有本機保存的歷史戰績嗎？（此動作無法復原）")
-          )
-            return;
-          saveStoreData({ matches: [] });
-          renderHostScore(getPlayersSorted(roomData), roomData?.state || {});
-          toast("已清空歷史紀錄");
+          if (confirm("確定清空所有歷史戰績？")) {
+            saveStoreData({ matches: [] });
+            renderHostScore(getPlayersSorted(roomData), roomData?.state || {});
+          }
         };
 
-        // 玩家：翻牌查看身分
         $("role-reveal-card").onclick = () => {
-          const me = roomData?.players?.[session?.playerId];
-          if (!me?.role) return;
-          roleCardRevealed = !roleCardRevealed;
-          renderPlayer();
+          if (roomData?.players?.[session?.playerId]?.role) {
+            roleCardRevealed = !roleCardRevealed;
+            renderPlayer();
+          }
         };
-
-        // 玩家：狼人密談與建議刀口
         $("btn-wolf-suggest-target").onclick = async () => {
-          const tid = $("player-wolf-target-select").value;
-          const p = roomData?.players?.[tid];
+          const p = roomData?.players?.[$("player-wolf-target-select").value];
           if (!p) return;
           await DB.updatePath(session.roomCode, "night", {
             wolfTargetId: p.id,
@@ -4070,114 +4291,109 @@
           b.onclick = () => sendWolfMsg(b.dataset.wolfQuick, "quick", false);
         });
         $("btn-player-wolf-send").onclick = () => {
-          const txt = $("input-player-wolf-msg").value.trim();
-          if (!txt) return;
-          sendWolfMsg(txt, "text", false);
-          $("input-player-wolf-msg").value = "";
+          const t = $("input-player-wolf-msg").value.trim();
+          if (t) {
+            sendWolfMsg(t, "text", false);
+            $("input-player-wolf-msg").value = "";
+          }
         };
 
-        // 玩家：預言家查驗暗號
         $("btn-seer-send").onclick = async () => {
-          const me = roomData?.players?.[session.playerId];
-          const tid = $("player-seer-target").value;
-          const t = roomData?.players?.[tid];
-          if (!me || !t) return toast("請選擇查驗對象");
-          await DB.pushPath(session.roomCode, "signals", {
-            round: roomData.state.round || 1,
-            role: "seer",
-            senderId: me.id,
-            senderName: me.name,
-            seat: me.seat,
-            action: "check",
-            targetId: t.id,
-            targetName: `${t.seat}號 ${t.name}`,
-            detail: `查驗 ${t.seat}號 ${t.name}`,
-            status: "pending",
-            replyText: "",
-            replyKind: "",
-            ts: DB.getNow(),
-            replyTs: 0,
-          });
-          toast("已發送查驗暗號給主持人！");
+          const me = roomData?.players?.[session.playerId],
+            t = roomData?.players?.[$("player-seer-target").value];
+          if (me && t) {
+            await DB.pushPath(session.roomCode, "signals", {
+              round: roomData.state.round || 1,
+              role: "seer",
+              senderId: me.id,
+              senderName: me.name,
+              seat: me.seat,
+              action: "check",
+              targetId: t.id,
+              targetName: `${t.seat}號 ${t.name}`,
+              detail: `查驗 ${t.seat}號 ${t.name}`,
+              status: "pending",
+              replyText: "",
+              replyKind: "",
+              ts: DB.getNow(),
+              replyTs: 0,
+            });
+            toast("已送出查驗暗號！");
+          }
         };
-
-        // 玩家：女巫用藥暗號
         $("btn-witch-heal").onclick = async () => {
-          const me = roomData?.players?.[session.playerId];
-          const night = roomData?.night || {};
-          if (!me || !night.wolfTargetId) return;
-          await DB.pushPath(session.roomCode, "signals", {
-            round: roomData.state.round || 1,
-            role: "witch",
-            senderId: me.id,
-            senderName: me.name,
-            seat: me.seat,
-            action: "heal",
-            targetId: night.wolfTargetId,
-            targetName: night.wolfTargetName,
-            detail: `使用解藥救 ${night.wolfTargetName}`,
-            status: "pending",
-            replyText: "",
-            replyKind: "",
-            ts: DB.getNow(),
-            replyTs: 0,
-          });
-          toast("已送出救人暗號，等待主持人確認！");
+          const me = roomData?.players?.[session.playerId],
+            n = roomData?.night || {};
+          if (me && n.wolfTargetId) {
+            await DB.pushPath(session.roomCode, "signals", {
+              round: roomData.state.round || 1,
+              role: "witch",
+              senderId: me.id,
+              senderName: me.name,
+              seat: me.seat,
+              action: "heal",
+              targetId: n.wolfTargetId,
+              targetName: n.wolfTargetName,
+              detail: `使用解藥救 ${n.wolfTargetName}`,
+              status: "pending",
+              replyText: "",
+              replyKind: "",
+              ts: DB.getNow(),
+              replyTs: 0,
+            });
+            toast("已送出救人暗號！");
+          }
         };
         $("btn-witch-poison").onclick = async () => {
-          const me = roomData?.players?.[session.playerId];
-          const tid = $("player-witch-poison-target").value;
-          const t = roomData?.players?.[tid];
-          if (!me || !t) return;
-          if (!confirm(`確定要使用毒藥毒殺 ${t.seat}號 ${t.name} 嗎？`)) return;
-          await DB.pushPath(session.roomCode, "signals", {
-            round: roomData.state.round || 1,
-            role: "witch",
-            senderId: me.id,
-            senderName: me.name,
-            seat: me.seat,
-            action: "poison",
-            targetId: t.id,
-            targetName: `${t.seat}號 ${t.name}`,
-            detail: `使用毒藥毒殺 ${t.seat}號 ${t.name}`,
-            status: "pending",
-            replyText: "",
-            replyKind: "",
-            ts: DB.getNow(),
-            replyTs: 0,
-          });
-          toast("已送出毒殺暗號，等待主持人確認！");
+          const me = roomData?.players?.[session.playerId],
+            t = roomData?.players?.[$("player-witch-poison-target").value];
+          if (me && t && confirm(`確定毒殺 ${t.seat}號 ${t.name}？`)) {
+            await DB.pushPath(session.roomCode, "signals", {
+              round: roomData.state.round || 1,
+              role: "witch",
+              senderId: me.id,
+              senderName: me.name,
+              seat: me.seat,
+              action: "poison",
+              targetId: t.id,
+              targetName: `${t.seat}號 ${t.name}`,
+              detail: `使用毒藥毒殺 ${t.seat}號 ${t.name}`,
+              status: "pending",
+              replyText: "",
+              replyKind: "",
+              ts: DB.getNow(),
+              replyTs: 0,
+            });
+            toast("已送出毒殺暗號！");
+          }
         };
         $("btn-witch-skip").onclick = async () => {
           const me = roomData?.players?.[session.playerId];
-          if (!me) return;
-          await DB.pushPath(session.roomCode, "signals", {
-            round: roomData.state.round || 1,
-            role: "witch",
-            senderId: me.id,
-            senderName: me.name,
-            seat: me.seat,
-            action: "skip",
-            targetId: "",
-            targetName: "",
-            detail: "今晚不使用藥水",
-            status: "pending",
-            replyText: "",
-            replyKind: "",
-            ts: DB.getNow(),
-            replyTs: 0,
-          });
-          toast("已回報今晚不用藥！");
+          if (me) {
+            await DB.pushPath(session.roomCode, "signals", {
+              round: roomData.state.round || 1,
+              role: "witch",
+              senderId: me.id,
+              senderName: me.name,
+              seat: me.seat,
+              action: "skip",
+              targetId: "",
+              targetName: "",
+              detail: "今晚不用藥",
+              status: "pending",
+              replyText: "",
+              replyKind: "",
+              ts: DB.getNow(),
+              replyTs: 0,
+            });
+            toast("已回報不用藥！");
+          }
         };
-
-        // 玩家：守衛暗號
         $("btn-guard-send").onclick = async () => {
-          const me = roomData?.players?.[session.playerId];
-          const tid = $("player-guard-target").value;
-          const t = roomData?.players?.[tid];
+          const me = roomData?.players?.[session.playerId],
+            t = roomData?.players?.[$("player-guard-target").value];
           if (!me || !t) return;
-          if (tid === me.lastGuardId)
-            return toast("依規則不能連續兩晚守護同一人，請改選他人或空守！");
+          if (t.id === me.lastGuardId) return toast("不可連續兩晚守護同一人！");
           await DB.pushPath(session.roomCode, "signals", {
             round: roomData.state.round || 1,
             role: "guard",
@@ -4194,56 +4410,53 @@
             ts: DB.getNow(),
             replyTs: 0,
           });
-          toast("已發送守護暗號給主持人！");
+          toast("已送出守護暗號！");
         };
         $("btn-guard-skip").onclick = async () => {
           const me = roomData?.players?.[session.playerId];
-          if (!me) return;
-          await DB.pushPath(session.roomCode, "signals", {
-            round: roomData.state.round || 1,
-            role: "guard",
-            senderId: me.id,
-            senderName: me.name,
-            seat: me.seat,
-            action: "skip",
-            targetId: "",
-            targetName: "",
-            detail: "今晚空守",
-            status: "pending",
-            replyText: "",
-            replyKind: "",
-            ts: DB.getNow(),
-            replyTs: 0,
-          });
-          toast("已發送空守暗號！");
+          if (me) {
+            await DB.pushPath(session.roomCode, "signals", {
+              round: roomData.state.round || 1,
+              role: "guard",
+              senderId: me.id,
+              senderName: me.name,
+              seat: me.seat,
+              action: "skip",
+              targetId: "",
+              targetName: "",
+              detail: "今晚空守",
+              status: "pending",
+              replyText: "",
+              replyKind: "",
+              ts: DB.getNow(),
+              replyTs: 0,
+            });
+            toast("已送出空守暗號！");
+          }
         };
       }
 
-      async function sendWolfMsg(text, kind, isHost) {
-        if (!session || !roomData) return;
-        const me = isHost ? null : roomData.players?.[session.playerId];
-        await DB.pushPath(session.roomCode, "wolfChat", {
-          round: roomData.state?.round || 1,
-          senderId: session.playerId,
-          senderName: session.name,
-          seat: me?.seat || 0,
-          isHost: !!isHost,
-          kind,
-          text,
-          ts: DB.getNow(),
-        });
-      }
-
-      /* ===== 啟動流程 ===== */
+      /* ===== 啟動 ===== */
       DB.init();
       updateMuteUI();
       initEvents();
       $("lobby-history-count").textContent = loadStoreData().matches.length;
-
+      const urlRoomOnBoot = (
+        new URLSearchParams(location.search).get("room") || ""
+      )
+        .replace(/\D/g, "")
+        .slice(0, 4);
       const savedSession = loadSession();
-      if (savedSession && savedSession.roomCode) {
-        session = savedSession;
-        enterRoom();
+      if (savedSession?.roomCode) {
+        if (
+          urlRoomOnBoot.length === 4 &&
+          urlRoomOnBoot !== savedSession.roomCode
+        )
+          saveSession(null);
+        else {
+          session = savedSession;
+          enterRoom();
+        }
       }
     </script>
   </body>
